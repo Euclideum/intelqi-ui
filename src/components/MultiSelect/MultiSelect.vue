@@ -424,6 +424,7 @@ defineSlots<MultiSelectSlots>()
     </InputLabel>
     <ComboboxRoot
       multiple
+      :dir="props.dir"
       :model-value="internalModel"
       :open="open"
       :disabled="disabled"

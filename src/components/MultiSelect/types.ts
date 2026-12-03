@@ -72,6 +72,13 @@ export interface MultiSelectProps extends InputLabelingProps {
   /** Disables the multi-select. */
   disabled?: boolean
 
+  /**
+   * The list's reading direction. Left unset, it follows the page (or the
+   * nearest reka `ConfigProvider`); set it for a list portalled out of a part
+   * laid out the other way, as a chart legend inside a right-to-left chart.
+   */
+  dir?: 'ltr' | 'rtl'
+
   /** Controls the popover visibility. */
   open?: boolean
 

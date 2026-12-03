@@ -49,6 +49,12 @@
     default: 'false'
   },
   {
+    name: 'dir',
+    description: 'The list\'s reading direction. Left unset, it follows the page (or the\nnearest reka `ConfigProvider`); set it for a list portalled out of a part\nlaid out the other way, as a chart legend inside a right-to-left chart.',
+    required: false,
+    type: '"ltr" | "rtl"'
+  },
+  {
     name: 'open',
     description: 'Controls the popover visibility.',
     required: false,

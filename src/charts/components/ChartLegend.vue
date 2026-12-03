@@ -45,6 +45,7 @@
       <MultiSelect
         v-if="shown.length < items.length"
         v-model:open="open"
+        :dir="dir as 'ltr' | 'rtl' | undefined"
         v-model:query="query"
         :model-value="visible"
         :options="options"
