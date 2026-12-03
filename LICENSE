@@ -1,0 +1,21 @@
+IntelQI UI
+
+Copyright (c) 2026 Euclideum Solutions Private Limited. All rights reserved.
+
+IntelQI UI (the intelqi-ui and create-intelqi-ui packages, their source code,
+design tokens, styles, components, documentation and the IntelQI design
+system they carry) is proprietary software of Euclideum Solutions Private
+Limited. It is not open source.
+
+The source is published so that applications built by or for Euclideum
+Solutions Private Limited can install it. Publication grants no licence. No
+right to use, copy, modify, merge, publish, distribute, sublicense or sell
+IntelQI UI, in whole or in part, is granted except under a written agreement
+with Euclideum Solutions Private Limited.
+
+IntelQI and the IntelQI logo are trademarks of Euclideum Solutions Private
+Limited.
+
+Third-party components included in IntelQI UI remain under their own
+licences, which are listed, with their notices, in THIRD_PARTY.md. Nothing in
+this licence limits the rights those licences grant for those components.

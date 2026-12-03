@@ -1,0 +1,109 @@
+/* The glow (UiGlow): soft light filling a control's inside, when it is pointed at, focused or open.
+   Part of the design system (../ui.css), loaded in its place in the order.
+
+   Clipped to the control's shape, a band of light runs along the inside of
+   its edge: the band is the control's own shape with a smaller copy of it
+   cut out (so it follows the rounded ends exactly), and the whole is
+   blurred, so it melts softly inwards and leaves only a hint in the middle.
+   Inside the band a wide disc of colour turns: a
+   gentle cone that is brighter on one side, so the brightest part of the
+   light drifts slowly round the control. Only the disc moves, by turning,
+   which the graphics card does without repainting, so it runs smoothly.
+   There is no line along the edge: the light is all inside. Colours: the
+   hero's dots' aqua to blue, made soft and light so they glow rather than
+   shine. */
+
+.ui-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.2, 0, 0, 1);
+  isolation: isolate;
+}
+.ui-glow-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* Blurs the band below, so its inner edge (the control's own shape, set
+     in by the band's width) melts softly inwards with no corners. */
+  filter: blur(7px);
+  opacity: 0.85;
+  transform: translateZ(0);
+}
+.ui-glow-band {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  padding: 0.6em;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.ui-glow-spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(160%, 10em);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    hsl(196 70% 86% / 0.25),
+    hsl(176 62% 76%) 16%,
+    hsl(190 70% 80%) 28%,
+    hsl(212 74% 82%) 40%,
+    hsl(196 70% 86% / 0.25) 56%,
+    hsl(196 70% 86% / 0.12) 78%,
+    hsl(196 70% 86% / 0.25)
+  );
+  backface-visibility: hidden;
+  will-change: rotate;
+}
+[data-theme='dark'] .ui-glow-wash {
+  opacity: 0.55;
+}
+[data-theme='dark'] .ui-glow-spin {
+  background: conic-gradient(
+    hsl(196 60% 50% / 0.2),
+    hsl(176 56% 50%) 16%,
+    hsl(192 62% 56%) 28%,
+    hsl(214 64% 60%) 40%,
+    hsl(196 60% 50% / 0.2) 56%,
+    hsl(196 60% 50% / 0.1) 78%,
+    hsl(196 60% 50% / 0.2)
+  );
+}
+
+/* Alive: the light comes up, and its brightest part drifts slowly round. */
+:is(button, a):is(:hover, :focus-visible, [aria-expanded='true']) > .ui-glow {
+  opacity: 1;
+  transition-duration: 0.8s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-glow-spin {
+    animation: ui-glow-turn 4s linear infinite;
+    animation-play-state: paused;
+  }
+  :is(button, a):is(:hover, :focus-visible, [aria-expanded='true']) > .ui-glow .ui-glow-spin {
+    animation-play-state: running;
+  }
+}
+
+/* The control's sign takes the hero's gradient while it glows. */
+:is(button, a):is(:hover, :focus-visible, [aria-expanded='true']) .ui-glow-mark {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, hsl(171 80% 42%), hsl(214 84% 58%));
+}
+
+@keyframes ui-glow-turn {
+  to {
+    rotate: 1turn;
+  }
+}

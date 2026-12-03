@@ -1,0 +1,114 @@
+/* Tab rails, outline trees, the record editor's pill tabs, field rings and fields inside sections.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The line under a row of tabs is the same quiet line as the bar's own, so
+   the two read as one (the framework drew a lighter one over it). */
+[data-slot='tab-list'] {
+  border-color: rgb(var(--dash-800) / 0.08) !important;
+}
+
+/* Outline trees (the framework's Tree: a course's units and lessons): a
+   small gap between rows so two lit rows never run together, a light tint
+   under the pointer, and the open lesson (aria-current) a firmer tint. */
+[role='tree'] [data-slot='item'] {
+  padding-block: 1px;
+}
+[role='tree'] .frappe-tree-row {
+  border-radius: 0.625rem;
+  transition: background-color 0.15s;
+}
+[role='tree'] .frappe-tree-row:hover {
+  background-color: rgb(var(--dash-800) / 0.04) !important;
+}
+[role='tree'] .frappe-tree-row:has([aria-current='page']) {
+  background-color: rgb(var(--dash-tint) / 0.08) !important;
+}
+
+/* A record editor's tabs (RecordEditor): pills on a quiet, blurred track
+   with no outline, the open one a raised surface that glides from tab to tab (the
+   mark UiTabScroller places), as Home's Teaching and Learning switch. The
+   track is as wide as its tabs and scrolls sideways when they do not fit. */
+[data-record-editor] .ui-tab-scroller [data-slot='tab-list'] {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border: 0 !important;
+  border-radius: 999px;
+  background: rgb(var(--dash-tint) / 0.055);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+[data-record-editor] .ui-tab-scroller [data-slot='tab-trigger'] {
+  position: relative;
+  z-index: 1;
+}
+[data-record-editor] .ui-tab-scroller [data-slot='tab-trigger'] > * {
+  height: 2.125rem;
+  padding-inline: 1rem !important;
+  border-radius: 999px;
+}
+[data-record-editor] .ui-tab-mark {
+  top: 0.25rem;
+  bottom: 0.25rem;
+  height: auto;
+  border-radius: 999px;
+  background: var(--raised-bg);
+  box-shadow: var(--raised-shadow);
+}
+/* In dark the raised surface is near the page's own shade, so the open tab
+   is a grey a step lighter than the track instead, with no shadow. */
+[data-theme='dark'] [data-record-editor] .ui-tab-mark {
+  background: rgb(var(--dash-tint) / 0.12);
+  box-shadow: none;
+}
+
+/* No ring around a field: not while a select's or a combobox's list is
+   open, not on a control being typed in, not on a text field or editor that
+   has focus (the framework draws its focus outline on all of these). A
+   focused field shows itself by its brighter tint and its caret instead.
+   Buttons, links and other controls reached by keyboard keep the outline. */
+[data-slot='trigger'][data-state='open'],
+[data-slot='control']:focus-within,
+:is(input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select, [contenteditable='true'], .ProseMirror):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.ui-record-section :is(input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select, .form-input, .form-textarea):focus,
+.ui-record-section [data-slot='control']:focus-within {
+  background-color: rgb(var(--dash-tint) / 0.09) !important;
+}
+
+/* Fields inside a record's section panel (RecordSection): a tint of the
+   text colour, so they stand out from the panel they sit on, and quiet
+   lines between rows. */
+.ui-record-section :is(.bg-surface-gray-2, .bg-surface-white, .bg-surface-base):is(input, textarea, select, button, [data-slot='control'], .form-input, .form-textarea) {
+  border-color: transparent !important;
+  background-color: rgb(var(--dash-tint) / 0.06) !important;
+}
+.ui-record-section :is(.bg-surface-gray-2, .bg-surface-white, .bg-surface-base):is(input, textarea, select, button, [data-slot='control'], .form-input, .form-textarea):hover {
+  background-color: rgb(var(--dash-tint) / 0.09) !important;
+}
+.ui-record-section :is(.border-outline-gray-1, .border-outline-gray-2):not(input, textarea, select) {
+  border-color: rgb(var(--dash-800) / 0.07);
+}
+/* Sections stand apart, a panel's width from each other, in every editor
+   tab and pane. */
+.ui-record-section + .ui-record-section {
+  margin-top: 1rem;
+}
+.ui-record-section :is(.bg-surface-gray-2, .bg-surface-white, .bg-surface-base):is(input, textarea):focus {
+  background-color: rgb(var(--dash-tint) / 0.09) !important;
+}
+
+/* A card's frame (`ui-frame`, the rim around a panel's inside: record
+   sections, home tiles and areas, insight panels, the quiz's panels). In
+   light the rim takes the inside's white and a hairline edges the whole, so
+   it reads as one crisp white card on the near-white page; in dark it keeps
+   its lighter rim, as do the soft finish and tiles (Custom corner). */
+:root:not([data-theme='dark'], [data-finish='soft'], [data-finish='tiles']) .ui-frame {
+  background-color: rgb(var(--dash-100));
+  box-shadow: 0 0 0 1px rgb(var(--dash-800) / 0.08);
+}

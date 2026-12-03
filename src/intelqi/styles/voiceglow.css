@@ -1,0 +1,58 @@
+/* The voice glow (UiVoiceGlow): light rising from a box's bottom edge, always changing.
+   Part of the design system (../ui.css), loaded in its place in the order.
+
+   Five lobes stand side by side along the bottom, overlapping, each a soft
+   oval of colour fading upwards from the edge; UiVoiceGlow grows and fades
+   each from its foot. The whole is blurred into one light. Colours: the
+   hero's aqua to blue, with cornflower and mint at the sides, soft so it
+   glows rather than shines. */
+
+.ui-voice-glow {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: -25%;
+  bottom: 0;
+  /* Rising through the whole height of the box it is in, and spreading out
+     past its sides, so the light fills it. */
+  height: 112%;
+  filter: blur(28px);
+  transform: translateZ(0);
+  /* Subtle: a faint wash, not a light. */
+  opacity: 0.55;
+  /* Thinner at the foot, where the message box and its aurora are, so the
+     aurora stands out; fullest higher up. */
+  -webkit-mask-image: linear-gradient(to top, rgb(0 0 0 / 0.2) 0%, rgb(0 0 0 / 0.55) 22%, black 50%, black 100%);
+  mask-image: linear-gradient(to top, rgb(0 0 0 / 0.2) 0%, rgb(0 0 0 / 0.55) 22%, black 50%, black 100%);
+}
+.ui-voice-lobe {
+  position: absolute;
+  bottom: -3em;
+  width: 48%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  background: radial-gradient(ellipse 62% 92% at 50% 100%, var(--lobe) 0%, transparent 84%);
+}
+.ui-voice-lobe[data-lobe='1'] {
+  left: 0%;
+  --lobe: hsl(232 88% 74% / 0.75);
+}
+.ui-voice-lobe[data-lobe='2'] {
+  left: 15%;
+  --lobe: hsl(212 94% 68% / 0.85);
+}
+.ui-voice-lobe[data-lobe='3'] {
+  left: 29%;
+  --lobe: hsl(190 94% 60% / 0.9);
+}
+.ui-voice-lobe[data-lobe='4'] {
+  left: 43%;
+  --lobe: hsl(174 86% 52% / 0.85);
+}
+.ui-voice-lobe[data-lobe='5'] {
+  left: 58%;
+  --lobe: hsl(156 70% 64% / 0.75);
+}
+[data-theme='dark'] .ui-voice-glow {
+  opacity: 0.44;
+}

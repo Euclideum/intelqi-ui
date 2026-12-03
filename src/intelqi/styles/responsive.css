@@ -1,0 +1,68 @@
+/* The phone menu wipe, the search folded and dropped open on a crowded bar, narrow card rows.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* On phones the menu opens over the page as a wipe from the top down and
+   closes back up, on a long ease-out. A clip only paints, so nothing under
+   it moves while it runs. */
+@media not all and (min-width: 62rem) {
+  .ui-shell [data-app-sidebar] {
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 0.4s !important;
+  }
+  .ui-shell[data-dash-nav='active'] [data-app-sidebar] {
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s !important;
+  }
+}
+@media (max-width: 61.99rem) and (prefers-reduced-motion: reduce) {
+  .ui-shell [data-app-sidebar],
+  .ui-shell[data-dash-nav='active'] [data-app-sidebar] {
+    transition: none !important;
+  }
+}
+
+/* The search opened over a crowded bar: solid underneath, so the controls
+   it covers do not show through its tint. */
+.ui-search-overlay {
+  background: linear-gradient(rgb(var(--dash-tint) / 0.09), rgb(var(--dash-tint) / 0.09)), rgb(var(--dash-shell)) !important;
+  box-shadow: 0 0.5rem 1.5rem -0.5rem rgb(0 0 0 / 0.18);
+}
+
+/* Two cards to a narrow row (a phone, a small window): the tile's type and
+   spacing a step smaller, so a title still fits its narrower tile. */
+@container (max-width: 40rem) {
+  .ui-story {
+    --story-base: 0.8125rem;
+  }
+}
+.ui-tip > div + div {
+  margin-top: 0.125rem;
+  opacity: 0.72;
+}
+
+/* The search dropping open under its button on a crowded bar. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-search-drop-enter-active,
+  .ui-search-drop-leave-active {
+    transition:
+      opacity 0.18s var(--dash-ease),
+      translate 0.18s var(--dash-ease);
+  }
+}
+.ui-search-drop-enter-from,
+.ui-search-drop-leave-to {
+  opacity: 0;
+  translate: 0 -0.25rem;
+}
+
+/* Search fields keep to their own look: no browser clear button inside. */
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+  appearance: none;
+}

@@ -1,0 +1,220 @@
+/* The shell, the page view set into it, the top bar, page margins and bleeding card rows.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The shell: everything inside it is sized in em against the scaled font.
+   Panels that open outside it (popovers, dialogs) take ui-type to match. */
+.ui-shell,
+.ui-type {
+  font-size: var(--size-font);
+  font-variation-settings: 'wght' 460;
+  /* The framework's text classes replace the variation settings, so the
+     weight is also set as a weight, which they keep. */
+  font-weight: 460;
+  letter-spacing: -0.01em;
+}
+
+/* On a phone the page scrolls under its back and actions row, which has no
+   fade of its own (the wide top bar's fade is not drawn there). Once the
+   page has moved, what passes under the row dissolves over its last 1rem
+   instead of being cut flat (a badge at the top of a course read as broken).
+   The fade is driven by the page's own scroll, so a page at rest is
+   untouched. */
+@property --ui-under-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes ui-under-fade {
+  to {
+    --ui-under-fade: 1rem;
+  }
+}
+@media (max-width: 61.99rem) {
+  @supports (animation-timeline: scroll()) {
+    .ui-shell [data-slot='desktop-shell-content'] > [data-slot='scroll-area'] > [data-slot='scroll-area-viewport'] {
+      mask-image: linear-gradient(to bottom, transparent 0, black var(--ui-under-fade));
+      animation: ui-under-fade linear both;
+      animation-timeline: scroll(self);
+      animation-range: 0 1rem;
+    }
+  }
+}
+
+/* The page is a rounded view set into the shell, inset by half an em; what
+   scrolls is clipped to its rounded edge. On phones there is no frame. In
+   light everything is white: the sidebar's edge line parts it from the
+   page, and cards stand out by their hairlines (ui-frame). */
+@media (min-width: 62rem) {
+  .ui-shell [data-slot='desktop-shell-content'] {
+    margin-block: 0.5em;
+    margin-inline-end: 0.5em;
+    border-radius: 1em;
+    background: rgb(var(--dash-shell));
+  }
+}
+
+/* The page's scrollbar stops short of the view's rounded corners, by their
+   radius at each end, so its thumb is never cut off by them at the top or
+   the foot of the page. */
+@media (min-width: 62rem) {
+  .ui-shell [data-slot='desktop-shell-content'] > [data-slot='scroll-area'] > [data-slot='scroll-area-scrollbar'][data-orientation='vertical'] {
+    margin-block: 1em;
+  }
+}
+
+/* The top bar. Page headers sit on the shell, open and
+   borderless: the page's trail on the left and its controls, then the
+   shell's own search and notifications at the far end (.ui-top-actions).
+   On wide screens the bar floats over the page, which scrolls beneath it. At
+   the top it rests as part of the page; scrolling down it slides away;
+   scrolling back up it returns over a blurred fade of the page in the
+   shell's colour (UiShell.vue sets data-dash-top). */
+.ui-shell [data-slot='desktop-shell-content'] > :first-child > * {
+  border-bottom: 0;
+  background: transparent;
+  padding-inline: 1em;
+}
+/* Narrower, the logo bar sits above the page's own controls (the trail, the
+   switch, the streak), and the line that parts the top from the page runs
+   under those controls rather than between the two. */
+@media (max-width: 61.99rem) {
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > *:not(:empty) {
+    border-bottom: 1px solid rgb(var(--dash-800) / 0.12);
+  }
+}
+@media (min-width: 62rem) {
+  .ui-shell [data-slot='desktop-shell-content'] {
+    position: relative;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 6;
+    transition: translate 0.45s var(--dash-ease);
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * {
+    position: relative;
+    min-height: 5.75em;
+    padding-block: 1.625em 1.125em;
+    /* Room at the end for the shell's own Qiva AI pill (--ui-ai-w), search
+       (--ui-search-slot: its width and the gap before it) and notifications
+       (--ui-bell-slot: 3em and its gap), which stand over the bar: fixed, so
+       the bar is laid out once. The shell sets a slot to 0 when its control
+       is not shown, so the page's controls end beside the pill. */
+    --ui-top-reserve: calc(
+      2.5em + var(--ui-ai-w, 0em) + var(--ui-search-slot, calc(0.375em + var(--ui-search-w, 14em))) + var(--ui-bell-slot, 3.375em) + 0.375em
+    );
+    padding-inline: 2em var(--ui-top-reserve);
+  }
+  /* The bar's backdrop, in two layers under its controls: a blur of the page
+     (::before) and a tint of the shell's colour from the top (::after). A
+     blur spreads a card's colour sideways, and where the view's frame cut
+     that off it showed as a hard edge; so the blur fades in from each side
+     over the last stretch inside the view, while the tint runs the whole
+     width. */
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child::before,
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    top: -2em;
+    height: calc(100% + 4.25em);
+    opacity: 0;
+    transition: opacity 0.3s var(--dash-ease);
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child::before {
+    inset-inline: -2.5em;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 calc(100% - 3em), transparent),
+      linear-gradient(to right, transparent 2.5em, #000 4.5em, #000 calc(100% - 4.5em), transparent calc(100% - 2.5em));
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 calc(100% - 3em), transparent),
+      linear-gradient(to right, transparent 2.5em, #000 4.5em, #000 calc(100% - 4.5em), transparent calc(100% - 2.5em));
+    mask-composite: intersect;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child::after {
+    inset-inline: 0;
+    background: linear-gradient(to bottom, rgb(var(--dash-shell)), rgb(var(--dash-shell) / 0));
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent);
+  }
+  /* The fade is part of the bar: it stays while the bar slides away and
+     comes back with it, so the two leave and arrive as one; it fades out
+     only when the bar comes to rest at the top of the page. */
+  .ui-shell:is([data-dash-top='shown'], [data-dash-top='hidden']) [data-slot='desktop-shell-content'] > :first-child::before,
+  .ui-shell:is([data-dash-top='shown'], [data-dash-top='hidden']) [data-slot='desktop-shell-content'] > :first-child::after {
+    opacity: 1;
+  }
+  /* A page with many controls lets its bar wrap to a second line; the bar's
+     height is measured, so the page below moves down with it. */
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * > div {
+    flex-wrap: wrap;
+    gap: 1em 0.75em;
+  }
+  /* Buttons in the bar stand as tall as its pills. */
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child :is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0 {
+    --button-h: 2.625rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child :is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:is(.w-6, .w-7, .w-8, .w-10) {
+    padding-inline: 0;
+  }
+  .ui-top-actions {
+    transition: translate 0.45s var(--dash-ease);
+  }
+  .ui-shell[data-dash-top='hidden'] [data-slot='desktop-shell-content'] > :first-child,
+  .ui-shell[data-dash-top='hidden'] .ui-top-actions {
+    translate: 0 -8em;
+  }
+  /* The page starts below the bar, which floats over it; when the bar
+     grows (its actions arrive and it takes a second line), the page glides
+     down rather than jumping. */
+  .ui-view {
+    padding-top: max(var(--ui-top-h, 0px), 5.75em);
+    transition: padding-top 0.45s var(--dash-ease);
+  }
+}
+
+/* A page's content keeps the dashboard's margins: 2em from the view's start,
+   2.5em from its end; 1em on phones. */
+.ui-page {
+  padding-inline: 2em 2.5em;
+}
+/* A page never runs wider than 96rem (1536px): on a very wide monitor it
+   stands in the middle with room either side, rather than stretching its
+   grids and tables edge to edge. :where() keeps this at no weight, so a
+   page that sets its own narrower width (max-w-[76rem]) keeps it. */
+:where(.ui-page) {
+  max-width: 96rem;
+  margin-inline: auto;
+}
+@media (max-width: 61.99rem) {
+  .ui-page {
+    padding-inline: 1em;
+  }
+}
+
+/* Cards run out to the view's edges on a listing. */
+.ui-bleed {
+  /* An em in from the view's start edge, so the cards keep clear of the
+     sidebar's line and scrollbar beside them. */
+  margin-inline: -1em -2em;
+}
+@media (max-width: 61.99rem) {
+  .ui-bleed {
+    margin-inline: -0.5em;
+  }
+}
+/* On a phone the cards keep the page's whole gutter, clear of the screen's
+   edges. */
+@media (max-width: 47.99rem) {
+  .ui-bleed {
+    margin-inline: 0;
+  }
+}

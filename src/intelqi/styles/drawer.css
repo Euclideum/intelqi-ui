@@ -1,0 +1,166 @@
+/* Drawers (UiDrawer): the panel sliding in from the right, or up from the bottom on phones.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* Behind it, the page dims a little under a soft blur, and fades back. */
+.ui-drawer-overlay {
+  background-color: rgb(0 0 0 / 0.18);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+[data-theme='dark'] .ui-drawer-overlay {
+  background-color: rgb(0 0 0 / 0.45);
+}
+
+/* The panel: white and lifted by the floating shadow; with tiles or the
+   floating sidebar (Custom corner) it takes the sidebar's own colour, so the
+   two read as a pair. A swipe moves it with the finger or pointer
+   (reka-ui's --drawer-swipe-movement), on top of its entrance. */
+.ui-drawer {
+  /* Its own rounded shape clips what glows inside it. */
+  overflow: hidden;
+  --dash-shell: var(--dash-100);
+  background-color: rgb(var(--dash-100));
+  box-shadow: var(--dash-float-shadow);
+  translate: var(--drawer-swipe-movement-x, 0px) var(--drawer-swipe-movement-y, 0px);
+}
+[data-theme='dark'] .ui-drawer {
+  --dash-shell: var(--dash-200);
+  background-color: rgb(var(--dash-200));
+}
+:root:is([data-finish='tiles'], [data-side='floating']) .ui-drawer {
+  --dash-shell: var(--dash-side);
+  background-color: rgb(var(--dash-side));
+}
+.ui-drawer[data-swiping] {
+  transition: none;
+}
+/* While resized by its grip the page's text is not selected along the way. */
+.ui-drawer[data-drawer-side][data-resizing] {
+  user-select: none;
+  cursor: ew-resize;
+  transition: none;
+}
+
+/* The grip: a strip along the panel's inner edge to hold and drag. A short
+   rounded bar shows on it when pointed at, held or focused. */
+.ui-drawer-grip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 3;
+  width: 0.75rem;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+.ui-drawer-grip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.3125rem;
+  width: 0.25rem;
+  height: 2.75rem;
+  translate: 0 -50%;
+  border-radius: 999px;
+  background-color: rgb(var(--dash-tint) / 0.2);
+  opacity: 0;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+.ui-drawer-grip:hover::after,
+.ui-drawer-grip:focus-visible::after,
+.ui-drawer[data-resizing] .ui-drawer-grip::after {
+  opacity: 1;
+}
+.ui-drawer[data-resizing] .ui-drawer-grip::after,
+.ui-drawer-grip:focus-visible::after {
+  background-color: rgb(var(--dash-accent) / 0.6);
+}
+
+/* From the right: a rounded panel clear of the window's edges, as the
+   floating sidebar stands on the other side. */
+.ui-drawer[data-drawer-side='right'] {
+  inset-block: 0.5em;
+  inset-inline-end: 0.5em;
+  /* As wide as it was last resized to (UiDrawer sets --drawer-w), never
+     past the window. */
+  width: min(var(--drawer-w, 26rem), calc(100vw - 1em));
+  /* A width it changes to by itself (a click on the grip putting it back,
+     the arrow keys) eases there; held and dragged, it follows at once. */
+  transition: width 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+  border-radius: 1.25em;
+}
+/* From the bottom on phones: the screen's width, rounded at the top, up to
+   most of the screen's height, with the handle to drag it down by. */
+.ui-drawer[data-drawer-side='bottom'] {
+  inset-inline: 0.375em;
+  bottom: 0.375em;
+  height: min(85dvh, 40rem);
+  border-radius: 1.5em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-drawer-overlay[data-state='open'] {
+    animation: ui-drawer-fade-in 0.3s var(--dash-ease) both;
+  }
+  .ui-drawer-overlay[data-state='closed'] {
+    animation: ui-drawer-fade-out 0.25s var(--dash-ease) both;
+  }
+  .ui-drawer[data-drawer-side='right'][data-state='open'] {
+    animation: ui-drawer-in-right 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+  .ui-drawer[data-drawer-side='right'][data-state='closed'] {
+    animation: ui-drawer-out-right 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  [dir='rtl'] .ui-drawer[data-drawer-side='right'][data-state='open'] {
+    animation-name: ui-drawer-in-left;
+  }
+  [dir='rtl'] .ui-drawer[data-drawer-side='right'][data-state='closed'] {
+    animation-name: ui-drawer-out-left;
+  }
+  .ui-drawer[data-drawer-side='bottom'][data-state='open'] {
+    animation: ui-drawer-in-bottom 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+  .ui-drawer[data-drawer-side='bottom'][data-state='closed'] {
+    animation: ui-drawer-out-bottom 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+}
+@keyframes ui-drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-drawer-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ui-drawer-in-right {
+  from {
+    transform: translateX(calc(100% + 1em));
+  }
+}
+@keyframes ui-drawer-out-right {
+  to {
+    transform: translateX(calc(100% + 1em));
+  }
+}
+@keyframes ui-drawer-in-left {
+  from {
+    transform: translateX(calc(-100% - 1em));
+  }
+}
+@keyframes ui-drawer-out-left {
+  to {
+    transform: translateX(calc(-100% - 1em));
+  }
+}
+@keyframes ui-drawer-in-bottom {
+  from {
+    transform: translateY(calc(100% + 1em));
+  }
+}
+@keyframes ui-drawer-out-bottom {
+  to {
+    transform: translateY(calc(100% + 1em));
+  }
+}

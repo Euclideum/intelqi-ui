@@ -1,0 +1,62 @@
+/* intelqi-ui/style.css: the framework's base sheet (tokens, fonts, Tailwind
+   layers), then the IntelQI design system over it, in the same order
+   SuccessLMS loads them, then the page-wide rules SuccessLMS sets. */
+@import '../style.css';
+@import './ui.css';
+@import './animatedIcons.css';
+/* Icons that point along the reading direction are mirrored in right-to-left
+   layouts. Icons that do not imply a direction are left alone. */
+[dir='rtl'] .lucide-arrow-left,
+[dir='rtl'] .lucide-arrow-right,
+[dir='rtl'] .lucide-chevron-left,
+[dir='rtl'] .lucide-chevron-right,
+[dir='rtl'] .lucide-chevrons-left,
+[dir='rtl'] .lucide-chevrons-right,
+[dir='rtl'] .lucide-arrow-left-to-line,
+[dir='rtl'] .lucide-arrow-right-to-line,
+[dir='rtl'] .lucide-log-in,
+[dir='rtl'] .lucide-log-out,
+[dir='rtl'] .lucide-undo-2,
+[dir='rtl'] .lucide-redo-2,
+[dir='rtl'] .lucide-panel-left,
+[dir='rtl'] .lucide-panel-right,
+[dir='rtl'] .lucide-list-indent-increase,
+[dir='rtl'] .lucide-list-indent-decrease,
+[dir='rtl'] .lucide-external-link,
+[dir='rtl'] .mirror-in-rtl {
+  transform: scaleX(-1);
+}
+
+/* Requested reduced motion turns off non-essential animation and smooth
+   scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Code and addresses stay left to right in every layout. */
+code,
+pre,
+kbd,
+samp,
+.keep-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Toast close buttons meet the 24 pixel minimum target size. */
+[data-sonner-toast] [data-close-button] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Combobox text inputs meet the 24 pixel minimum target size inside their field. */
+input[role="combobox"] {
+  min-height: 1.5rem;
+}

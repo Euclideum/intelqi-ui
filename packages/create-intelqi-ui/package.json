@@ -1,0 +1,57 @@
+{
+  "name": "create-intelqi-ui",
+  "version": "1.0.1",
+  "description": "Create a Vue 3 app on the IntelQI design system (intelqi-ui) in one command: Vite, TypeScript, Tailwind CSS and a starter page, standalone or as the frontend of a server app.",
+  "keywords": [
+    "intelqi",
+    "intelqi-ui",
+    "create-intelqi-ui",
+    "scaffold",
+    "starter",
+    "template",
+    "vue",
+    "vue3",
+    "vite",
+    "tailwindcss",
+    "design-system",
+    "cli"
+  ],
+  "homepage": "https://ui.intelqi.com/docs/getting-started",
+  "bugs": {
+    "url": "https://github.com/Euclideum/intelqi-ui/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Euclideum/intelqi-ui.git",
+    "directory": "packages/create-intelqi-ui"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Euclideum Solutions Private Limited",
+    "url": "https://intelqi.com"
+  },
+  "type": "module",
+  "bin": {
+    "create-intelqi-ui": "index.js"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "templates",
+    "THIRD_PARTY.md"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "~20.19.0",
+    "typescript": "~5.9.3"
+  }
+}

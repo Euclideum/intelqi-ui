@@ -1,0 +1,175 @@
+/* The palette in light and dark, the motion curves, the base sizes and the content column.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+:root {
+  /* Light: white cards (a panel's inside is dash-300) in a near-white rim,
+     on a shell a whisper of grey, so the page reads bright and clean. */
+  --dash-100: 255 255 255;
+  --dash-200: 251 251 251;
+  --dash-300: 255 255 255;
+  --dash-400: 238 238 238;
+  --dash-475: 150 150 150;
+  --dash-500: 98 96 96;
+  --dash-700: 42 39 39;
+  --dash-800: 32 29 29;
+  --dash-tint: 40 40 40;
+  --dash-electric: 161 255 98;
+  --dash-coral: 248 65 49;
+  --dash-purple: 104 64 255;
+  /* The primary action's colour, with white text. */
+  --dash-accent: 0 113 227;
+  --dash-accent-hover: 0 98 204;
+  /* The accent gradient, in the colours of the hero's light and dots (aqua
+     turning to blue), deep enough for white text and a little see-through:
+     on the chosen tab of a switch, chips that are on, and primary actions. */
+  --dash-grad-a: hsl(171 86% 34% / 0.86);
+  --dash-grad-b: hsl(221 90% 54% / 0.86);
+  --dash-grad-a-strong: hsl(171 86% 34% / 0.96);
+  --dash-grad-b-strong: hsl(221 90% 54% / 0.96);
+  /* A card's frame: a dimmed white, a clear step darker than the page. */
+  --dash-frame: 230 230 230;
+  /* The shell around the rounded view, and the view itself. */
+  --dash-shell: 255 255 255;
+  /* The highlight on the inside of a raised control's top edge, and the
+     faint wash of light over its fill. */
+  --dash-rim: rgb(255 255 255 / 0.9);
+  --dash-wash: rgb(255 255 255 / 0.35);
+  /* Behind an open dialog. */
+  --dash-key: rgb(255 255 255 / 0.6);
+  /* The quiet highlight behind a row under the pointer. */
+  --dash-hover: rgb(var(--dash-tint) / 0.055);
+  --dash-ease: cubic-bezier(0.625, 0.05, 0, 1);
+
+  /* The type scale, see docs/scaling-system.md: interface text at 14px
+     (0.875rem, so it follows the reader's browser size), the same on every
+     window; only the titles step down, on phones. */
+  --size-font: 0.875rem;
+
+  /* A bouncy spring (response 0.5s, damping fraction 0.72): it
+     passes its mark by about 4% and settles back in 0.76s. */
+  --dash-bounce: linear(0, 0.0256, 0.0909, 0.1811, 0.2847, 0.3926, 0.4984, 0.5976, 0.6873, 0.7659, 0.833, 0.8885, 0.9332, 0.9681, 0.9943, 1.0132, 1.0259, 1.0336, 1.0375, 1.0384, 1.0372, 1.0345, 1.031, 1.027, 1.0228, 1.0188, 1.015, 1.0116, 1.0086, 1.0061, 1.004, 1.0024, 1.0011, 1.0001, 0.9994, 0.999, 0.9987, 0.9986, 0.9985, 0.9986, 1);
+  --dash-bounce-duration: 0.76s;
+  /* A calm spring (response 0.45s, damping 0.86): it settles with the
+     smallest give, as system lists insert their rows. */
+  --dash-spring: linear(0, 0.0313, 0.1074, 0.207, 0.3157, 0.4238, 0.5251, 0.6164, 0.696, 0.7637, 0.82, 0.8657, 0.9023, 0.9309, 0.9529, 0.9695, 0.9817, 0.9904, 0.9964, 1.0004, 1.0029, 1.0043, 1.0049, 1.005, 1.0048, 1.0044, 1.0038, 1.0033, 1.0028, 1.0023, 1.0018, 1.0014, 1);
+  --dash-spring-duration: 0.62s;
+  --dash-move: cubic-bezier(0.68, 0, 0.18, 1);
+  --dash-move-duration: 0.6s;
+  /* The raised surface of a chosen or primary control (.ui-raised, solid
+     buttons, the chosen side of a switch, the open tab): a step lighter
+     than the panels it sits on, in both themes, lifted by a soft shadow
+     with no outline. */
+  --raised-bg: rgb(var(--dash-100));
+  --raised-bg-hover: rgb(var(--dash-100));
+  --raised-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.05);
+  --raised-shadow-hover: 0 2px 4px rgb(0 0 0 / 0.07), 0 4px 14px rgb(0 0 0 / 0.07);
+}
+
+/* The root keeps the reader's browser size (16px by default), so the
+   framework's type scale (12, 13, 14, 16, 20 and 24px, turned into rem at
+   build time by postcss.config.js) is drawn at its own sizes. */
+html {
+  font-size: 100%;
+}
+body {
+  font-size: var(--size-font);
+}
+
+/* A column of content: 61.25rem wide (980px) on wide windows, 43.25rem
+   (692px) from 1068px down, and 87.5% of the window from 734px down. Wider
+   windows get more room around it, never larger content. */
+.ui-container {
+  width: 61.25rem;
+  max-width: 100%;
+  margin-inline: auto;
+}
+@media (max-width: 1068px) {
+  .ui-container {
+    width: 43.25rem;
+  }
+}
+@media (max-width: 734px) {
+  .ui-container {
+    width: 87.5%;
+  }
+}
+
+/* The soft finish (Custom corner): light in quiet greys, cards a dimmed
+   white on a grey shell, as light was before the white finish. */
+:root[data-finish='soft']:not([data-theme='dark']) {
+  --dash-200: 244 244 244;
+  --dash-300: 234 234 234;
+  --dash-400: 225 225 225;
+  --dash-frame: 222 222 222;
+  --dash-shell: var(--dash-300);
+}
+
+/* The dark theme: a near-black page, raised surfaces a
+   step lighter, chips and hovers lighter again, and near-white text with a
+   clear grey for what is secondary. No hue anywhere but the accents. */
+[data-theme='dark'] {
+  --dash-100: 15 15 15;
+  --dash-200: 33 33 33;
+  --dash-300: 39 39 39;
+  --dash-400: 63 63 63;
+  --dash-475: 113 113 113;
+  --dash-500: 170 170 170;
+  --dash-700: 230 230 230;
+  --dash-800: 241 241 241;
+  --dash-tint: 255 255 255;
+  /* The highlight stays lime in dark, as it is in light. */
+  --dash-electric: 161 255 98;
+  --dash-accent: 41 151 255;
+  --dash-accent-hover: 77 168 255;
+  --dash-grad-a: hsl(171 80% 38% / 0.86);
+  --dash-grad-b: hsl(221 90% 60% / 0.86);
+  --dash-grad-a-strong: hsl(171 80% 38% / 0.96);
+  --dash-grad-b-strong: hsl(221 90% 60% / 0.96);
+  /* Danger stays red in dark, a step lighter so it reads on near-black. */
+  --dash-coral: 255 105 92;
+  --dash-frame: var(--dash-200);
+  --dash-shell: var(--dash-100);
+  --dash-rim: rgb(255 255 255 / 0.07);
+  --dash-wash: rgb(255 255 255 / 0.03);
+  --dash-key: rgb(255 255 255 / 0.08);
+
+  /* The framework's own surfaces, lines and text follow the same scale, so
+     its controls and every screen sit on the same near-black. */
+  --surface-base: #0f0f0f;
+  --surface-sidebar: #0f0f0f;
+  --surface-gray-1: #181818;
+  --surface-gray-2: #212121;
+  --surface-gray-3: #272727;
+  --surface-gray-4: #3f3f3f;
+  --surface-gray-5: #535353;
+  --surface-gray-6: #717171;
+  --surface-gray-7: #909090;
+  --surface-gray-8: #aaaaaa;
+  --surface-gray-9: #d9d9d9;
+  --surface-gray-10: #f1f1f1;
+  --surface-elevation-1: #181818;
+  --surface-elevation-2: #212121;
+  --surface-elevation-3: #282828;
+  --ink-base: #0f0f0f;
+  --ink-gray-1: #212121;
+  --ink-gray-2: #3f3f3f;
+  --ink-gray-3: #535353;
+  --ink-gray-4: #717171;
+  --ink-gray-5: #8f8f8f;
+  --ink-gray-6: #aaaaaa;
+  --ink-gray-7: #c4c4c4;
+  --ink-gray-8: #e3e3e3;
+  --ink-gray-9: #f1f1f1;
+  --outline-base: #0f0f0f;
+  --outline-gray-1: #212121;
+  --outline-gray-2: #2e2e2e;
+  --outline-gray-3: #3f3f3f;
+  --outline-gray-4: #535353;
+  --outline-gray-5: #717171;
+  --outline-elevation-1: #2e2e2e;
+  --outline-elevation-2: #3f3f3f;
+  --raised-bg: color-mix(in srgb, rgb(var(--dash-300)) 55%, rgb(var(--dash-400)));
+  --raised-bg-hover: rgb(var(--dash-400));
+  --raised-shadow: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --raised-shadow-hover: 0 2px 6px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}

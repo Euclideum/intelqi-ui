@@ -1,0 +1,472 @@
+/* Room under the last panel of a page, and quiz choices with their radio.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* Every page keeps room under its last panel. */
+.ui-view {
+  padding-bottom: 2.5rem;
+}
+
+/* A choice in a quiz (PlayerQuestion) and a test (TestPlayerScreen): a soft
+   row in a tint of the text colour, deeper under the pointer; the chosen one
+   in a tint of the accent with a fine ring; once checked, the right answer in
+   green and a wrong choice in red.
+
+   The ring draws in from the start edge as the row is chosen, after the way
+   the projects table on the personal site draws its lines, and tapers to its
+   tip in thickness as well as in colour: a thin, strong lead ring (::before,
+   0.75px) runs ahead and clears as it finishes, and the full ring (::after,
+   1.5px) follows a moment behind, strong at first and settling on the ring's
+   colour. Each is uncovered by a mask that slides across it: solid, then
+   fading to clear over 0.4 of the row, so behind the tip the ring is full
+   and strong, then thin, then gone. The mask is 2.4 rows wide and fades from
+   5/12 to 7/12 of the way along: slid to one end it covers the row with
+   clear, to the other with solid. It draws only when the choice changes (the
+   radio or box in the row has moved, data-moved); a row drawn already chosen
+   (coming back to a question) shows its ring at once, and a row that loses
+   the choice lets its ring fade.
+
+   A question's number in the test player's rail (.ui-step) draws the open
+   one's ring the same way, once the person has moved between questions (the
+   numbers' row has data-moved); on arrival it is simply there. */
+.ui-choice {
+  position: relative;
+  border-radius: 0.875rem;
+  background-color: rgb(var(--dash-tint) / 0.045);
+  transition: background-color 0.2s var(--dash-ease);
+}
+.ui-choice,
+.ui-step {
+  --ui-choice-ring: rgb(var(--dash-accent) / 0.45);
+  --ui-choice-ring-strong: rgb(var(--dash-accent));
+  --ui-choice-mask: linear-gradient(to right, #000 41.67%, transparent 58.33%);
+  --ui-choice-hidden: 100% 0;
+  --ui-choice-shown: 0 0;
+}
+.ui-step {
+  --ui-choice-ring: rgb(var(--dash-accent) / 0.6);
+}
+[dir='rtl'] :is(.ui-choice, .ui-step) {
+  --ui-choice-mask: linear-gradient(to left, #000 41.67%, transparent 58.33%);
+  --ui-choice-hidden: 0 0;
+  --ui-choice-shown: 100% 0;
+}
+:is(.ui-choice, .ui-step)::before,
+:is(.ui-choice, .ui-step)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px var(--ui-choice-ring);
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: var(--ui-choice-mask);
+  mask-image: var(--ui-choice-mask);
+  -webkit-mask-size: 240% 100%;
+  mask-size: 240% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: var(--ui-choice-shown);
+  mask-position: var(--ui-choice-shown);
+}
+:is(.ui-choice, .ui-step)::before {
+  z-index: 1;
+  box-shadow: inset 0 0 0 0.75px var(--ui-choice-ring-strong);
+}
+:is(.ui-choice, .ui-step)::after {
+  transition: opacity 0.2s var(--dash-ease);
+}
+/* A row marked right or wrong (a result) shows it by its fill alone, with
+   no ring, chosen or not. */
+.ui-choice:is([data-chosen], :has(input:focus-visible)):not([data-state])::after,
+.ui-step[aria-current]::after {
+  opacity: 1;
+}
+.ui-choice[data-chosen]:has([data-moved])::after,
+[data-moved] > .ui-step[aria-current]::after {
+  animation: ui-choice-ring-settle 0.6s ease 0.1s both;
+}
+.ui-choice[data-chosen]:has([data-moved])::before,
+[data-moved] > .ui-step[aria-current]::before {
+  animation: ui-choice-ring-lead 0.6s ease both;
+}
+@keyframes ui-choice-ring-settle {
+  from {
+    box-shadow: inset 0 0 0 1.5px var(--ui-choice-ring-strong);
+    -webkit-mask-position: var(--ui-choice-hidden);
+    mask-position: var(--ui-choice-hidden);
+  }
+  to {
+    box-shadow: inset 0 0 0 1.5px var(--ui-choice-ring);
+    -webkit-mask-position: var(--ui-choice-shown);
+    mask-position: var(--ui-choice-shown);
+  }
+}
+@keyframes ui-choice-ring-lead {
+  0% {
+    opacity: 1;
+    -webkit-mask-position: var(--ui-choice-hidden);
+    mask-position: var(--ui-choice-hidden);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    -webkit-mask-position: var(--ui-choice-shown);
+    mask-position: var(--ui-choice-shown);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.ui-choice, .ui-step)::before,
+  :is(.ui-choice, .ui-step)::after {
+    animation: none !important;
+    transition: none;
+  }
+}
+.ui-choice:not([data-locked]):hover {
+  background-color: rgb(var(--dash-tint) / 0.075);
+}
+.ui-choice[data-chosen] {
+  background-color: rgb(var(--dash-accent) / 0.08);
+}
+.ui-choice[data-state='right'] {
+  background-color: hsl(145 63% 38% / 0.1);
+}
+.ui-choice[data-state='wrong'] {
+  background-color: hsl(4 78% 54% / 0.09);
+}
+/* Its radio or box takes the row's colour once checked: green in the right
+   answer's row, red in a wrong choice's. */
+.ui-choice[data-state='right'] :is(.ui-radio, .ui-check) {
+  --dash-accent: 36 158 87;
+}
+.ui-choice[data-state='wrong'] :is(.ui-radio, .ui-check) {
+  --dash-accent: 229 55 46;
+}
+/* Its radio (UiRadio.vue), the partner of the checkbox below: one drawing
+   of three circles on the same centre, so the track and the line that runs
+   over it never show as two rings. Chosen, the line runs round from the top
+   over the track, then the face fills with the accent, then a white dot
+   springs up in the middle; when another is chosen, the dot sinks, the fill
+   fades and the line unwinds. The line counts as 100 long (pathLength). The
+   real radio lies over the drawing, unseen. */
+.ui-radio {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.ui-radio > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: inherit;
+}
+.ui-radio > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  border-radius: 999px;
+  rotate: -90deg;
+  pointer-events: none;
+}
+.ui-radio-face {
+  fill: rgb(var(--dash-200));
+  stroke: rgb(var(--dash-800) / 0.3);
+  stroke-width: 2;
+}
+.ui-radio-line {
+  fill: none;
+  stroke: rgb(var(--dash-accent));
+  stroke-width: 2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.ui-radio-dot {
+  fill: white;
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+}
+.ui-radio > input:checked + svg .ui-radio-face {
+  fill: rgb(var(--dash-accent));
+  stroke: rgb(var(--dash-accent));
+}
+.ui-radio > input:checked + svg .ui-radio-line {
+  stroke-dashoffset: 0;
+}
+.ui-radio > input:checked + svg .ui-radio-dot {
+  scale: 1;
+}
+/* In a choice the whole row shows the focus instead (below). */
+.ui-radio:not(.ui-choice .ui-radio) > input:focus-visible + svg {
+  outline: 2px solid rgb(var(--dash-800) / 0.25);
+  outline-offset: 2px;
+}
+/* It moves only once the choice has changed. Going out, all at once and
+   quicker; coming in, the line first, then the fill, then the dot. */
+.ui-radio[data-moved] .ui-radio-face {
+  transition:
+    fill 0.15s,
+    stroke 0.15s;
+}
+.ui-radio[data-moved] .ui-radio-line {
+  transition: stroke-dashoffset 0.2s var(--dash-ease);
+}
+.ui-radio[data-moved] .ui-radio-dot {
+  transition: scale 0.1s var(--dash-ease);
+}
+.ui-radio[data-moved] > input:checked + svg .ui-radio-face {
+  transition-duration: 0.15s;
+  transition-delay: 0.15s;
+}
+.ui-radio[data-moved] > input:checked + svg .ui-radio-line {
+  transition-duration: 0.25s;
+}
+.ui-radio[data-moved] > input:checked + svg .ui-radio-dot {
+  transition: scale 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-radio[data-moved] svg * {
+    transition: none !important;
+  }
+}
+/* The chosen one keeps its accent under the pointer, a touch deeper. */
+.ui-choice[data-chosen]:not([data-locked], [data-state]):hover {
+  background-color: rgb(var(--dash-accent) / 0.12);
+}
+/* Reached by keyboard, the whole choice shows it, not just its radio: its
+   ring (above) in the text colour. */
+.ui-choice:has(input:focus-visible) {
+  --ui-choice-ring: rgb(var(--dash-800) / 0.4);
+}
+.ui-choice input:focus-visible {
+  outline: none;
+}
+/* A choice of several (UiCheck.vue): a square whose edge is drawn by one
+   line. Ticked, the line runs round the square and into the tick while the
+   square fills with the accent, and the tick turns white; unticked, it
+   unwinds. The line is 86.12 long and its first 16 are the tick. The real
+   checkbox lies over the square, unseen. */
+.ui-check {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.ui-check > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: inherit;
+}
+.ui-check-box {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.25rem;
+  background-color: rgb(var(--dash-200));
+  box-shadow: inset 0 0 0 2px rgb(var(--dash-800) / 0.3);
+  pointer-events: none;
+}
+.ui-check-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(var(--dash-accent));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 86.12;
+  stroke-dashoffset: 86.12;
+}
+.ui-check > input:checked + .ui-check-box {
+  background-color: rgb(var(--dash-accent));
+  box-shadow: inset 0 0 0 2px rgb(var(--dash-accent));
+}
+.ui-check > input:checked + .ui-check-box svg {
+  stroke: white;
+  stroke-dasharray: 16 86.12;
+  stroke-dashoffset: 102.22;
+}
+/* It moves only once the person has ticked or unticked it. */
+.ui-check[data-moved] .ui-check-box {
+  transition:
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+.ui-check[data-moved] .ui-check-box svg {
+  transition:
+    stroke-dasharray 0.3s,
+    stroke-dashoffset 0.3s;
+}
+.ui-check[data-moved] > input:checked + .ui-check-box {
+  transition-delay: 0.2s;
+}
+.ui-check[data-moved] > input:checked + .ui-check-box svg {
+  animation: ui-check-tick 0.3s ease 0.15s both;
+}
+@keyframes ui-check-tick {
+  from {
+    stroke: rgb(var(--dash-accent));
+  }
+  to {
+    stroke: white;
+  }
+}
+
+/* A plain answer field on a panel (the test player's blank, written answer
+   and own input): a tint of the text colour with no edge. Focused, it shows
+   itself by a deeper tint and its caret, never a ring (records.css). */
+.ui-field {
+  border: 0 !important;
+  border-radius: 0.75rem;
+  background-color: rgb(var(--dash-tint) / 0.055);
+  color: rgb(var(--dash-800));
+  outline: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s var(--dash-ease);
+}
+.ui-field:hover {
+  background-color: rgb(var(--dash-tint) / 0.075);
+}
+.ui-field:focus,
+.ui-field:focus-within {
+  background-color: rgb(var(--dash-tint) / 0.1);
+}
+.ui-field::placeholder,
+.ui-field textarea::placeholder {
+  color: rgb(var(--dash-500) / 0.75);
+}
+
+/* A question marked to come back to (the test player): its dot on the
+   question's number, and the flag button while on. */
+.ui-flag-dot {
+  background-color: hsl(36 96% 52%);
+}
+.ui-flagged {
+  background-color: hsl(36 96% 52% / 0.16);
+  color: rgb(var(--dash-800));
+}
+.ui-flagged [class*='lucide-'] {
+  background-color: hsl(32 96% 44%);
+}
+
+/* The sign-in, sign-up and password screens (AuthLayout): fields and actions
+   a size up from an editor's, the fields' corners as the answer fields'
+   (.ui-field), labels a touch larger, so the short form reads at a glance. */
+.ui-auth-form label {
+  font-size: 0.8125rem;
+  color: rgb(var(--dash-700));
+}
+.ui-auth-form input:not([type='checkbox'], [type='radio']) {
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  padding-inline-start: 0.875rem;
+  font-size: 0.9375rem;
+}
+/* A firmer fill than a record's fields and a hairline edge, so they stand
+   clear of the bare page; focused, the field clears to the page's colour and
+   its edge darkens (an edge, not a glow ring). */
+.ui-auth-form.ui-record-section input:not([type='checkbox'], [type='radio']) {
+  background-color: rgb(var(--dash-tint) / 0.075) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--dash-800) / 0.11) !important;
+  transition:
+    background-color 0.2s var(--dash-ease),
+    box-shadow 0.2s var(--dash-ease);
+}
+.ui-auth-form.ui-record-section input:not([type='checkbox'], [type='radio']):hover {
+  background-color: rgb(var(--dash-tint) / 0.095) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--dash-800) / 0.18) !important;
+}
+.ui-auth-form.ui-record-section input:not([type='checkbox'], [type='radio']):focus {
+  background-color: rgb(var(--dash-shell)) !important;
+  box-shadow: inset 0 0 0 1px rgb(var(--dash-800) / 0.42) !important;
+}
+.ui-auth-form input::placeholder {
+  color: rgb(var(--dash-500));
+}
+.ui-auth-form :is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.w-full {
+  --button-h: 2.75rem;
+  font-size: 0.9375rem;
+}
+/* The one action of a sign-in screen (its solid button) in the full accent
+   colour with a white label, not the soft wash the app's primary pills wear
+   among a page's other controls: here it is the only thing to do. */
+.ui-auth-form :is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-10 {
+  background-color: rgb(var(--dash-accent));
+  color: white;
+}
+.ui-auth-form :is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-10:hover {
+  background-color: rgb(var(--dash-accent) / 0.88);
+}
+.ui-auth-form :is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-10 [class*='lucide-'] {
+  background-image: none;
+  background-color: currentColor;
+}
+
+/* A table in a lesson (LessonContent): a rounded card of its own on a faint
+   tint, the heading cells on a deeper one, quiet lines between rows and none
+   between columns, even room in every cell (the reading styles' paragraph
+   margins and first-cell indent do not reach in). Scrolls sideways inside
+   its corners when wider than the page. */
+.ui-table-wrap {
+  margin-block: 1.5em;
+  overflow-x: auto;
+  border: 1px solid rgb(var(--dash-800) / 0.08);
+  border-radius: 1rem;
+  background-color: rgb(var(--dash-tint) / 0.025);
+}
+.ui-table-wrap table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375em;
+  line-height: 1.5;
+}
+.ui-table-wrap :is(th, td) {
+  padding: 0.75em 1.125em;
+  border: 0;
+  border-block-start: 1px solid rgb(var(--dash-800) / 0.07);
+  text-align: start;
+  vertical-align: top;
+}
+.ui-table-wrap tr:first-child > :is(th, td) {
+  border-block-start: 0;
+}
+.ui-table-wrap th {
+  background-color: rgb(var(--dash-tint) / 0.045);
+  color: rgb(var(--dash-800));
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ui-table-wrap td {
+  color: rgb(var(--dash-700));
+}
+.ui-table-wrap :is(th, td) p {
+  margin-block: 0.375em;
+}
+.ui-table-wrap :is(th, td) > :first-child {
+  margin-block-start: 0;
+}
+.ui-table-wrap :is(th, td) > :last-child {
+  margin-block-end: 0;
+}

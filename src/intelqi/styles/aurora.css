@@ -1,0 +1,150 @@
+/* The aurora (UiAurora): a burst of coloured light that runs once around a box's edge.
+   Part of the design system (../ui.css), loaded in its place in the order.
+
+   How it is built, outside in:
+   - .ui-aurora sits just outside the box's edge and fades the whole burst in
+     and out; it also turns the two angles below.
+   - each .ui-aurora-ribbon clips to the box's shape and is softly blurred,
+     the blur swelling mid-burst.
+   - each .ui-aurora-band is stretched far wider and a little taller than the
+     box, and masked by two cones that both turn with --aurora-sweep: one
+     leaves a short arc, the other cuts the arc's ends, so only a bright
+     stretch of edge shows, and it travels as the sweep turns. The two bands
+     show arcs of different lengths, which layers the light.
+   - .ui-aurora-wheel is a round colour wheel the band shows through,
+     turning a little with --aurora-hue so the colours drift as they pass. */
+
+@property --aurora-sweep {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --aurora-hue {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.ui-aurora {
+  /* How long one burst takes: unhurried, so the light is seen travelling. */
+  --aurora-time: 1.6s;
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  opacity: 0;
+}
+.ui-aurora-ribbon {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  filter: blur(1px);
+  transform: translateZ(0);
+  --aurora-trim: conic-gradient(from var(--aurora-sweep), black 30%, transparent 50%, black 70%);
+}
+.ui-aurora-band {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  scale: 7 1.5;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.ui-aurora-band-wide {
+  -webkit-mask-image: conic-gradient(from var(--aurora-sweep), transparent 0, transparent 48%, black 66%, black 76%, transparent 90%), var(--aurora-trim);
+  mask-image: conic-gradient(from var(--aurora-sweep), transparent 0, transparent 48%, black 66%, black 76%, transparent 90%), var(--aurora-trim);
+}
+.ui-aurora-band-narrow {
+  -webkit-mask-image: conic-gradient(from var(--aurora-sweep), transparent 0, transparent 60%, black 80%, transparent 90%), var(--aurora-trim);
+  mask-image: conic-gradient(from var(--aurora-sweep), transparent 0, transparent 60%, black 80%, transparent 90%), var(--aurora-trim);
+}
+/* The wheel: the hero's dots' family (dots.ts: aqua at hue 171 turning to
+   blue at 221, strongly saturated, soft to deep), spread into distinct steps
+   a little either side of it: royal blue, cornflower, azure, sky, aqua, deep
+   teal and mint, so the light changes colour as it travels. */
+.ui-aurora-wheel {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: 0 -50%;
+  rotate: var(--aurora-hue);
+  background: conic-gradient(
+    hsl(224 94% 58%) 30%,
+    hsl(232 88% 70%) 34%,
+    hsl(214 94% 64%) 38%,
+    hsl(200 94% 60%) 42%,
+    hsl(190 94% 52%) 46%,
+    hsl(176 94% 42%) 50%,
+    hsl(166 84% 56%) 54%,
+    hsl(158 72% 70%) 57%,
+    hsl(171 94% 50%) 61%,
+    hsl(186 94% 64%) 65%,
+    hsl(198 94% 74%) 68%,
+    hsl(208 94% 64%) 72%,
+    hsl(221 94% 56%) 76%,
+    hsl(224 94% 58%) 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ui-aurora {
+    animation:
+      ui-aurora-light var(--aurora-time) linear both,
+      ui-aurora-turn var(--aurora-time) cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+  .ui-aurora-ribbon {
+    animation: ui-aurora-blur var(--aurora-time) linear both;
+  }
+}
+/* Reduce motion (motion.ts) also stops it, through the global rule. */
+:root[data-motion='reduced'] .ui-aurora {
+  display: none;
+}
+
+@keyframes ui-aurora-light {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0, 0, 0, 1);
+  }
+  24% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ui-aurora-turn {
+  from {
+    --aurora-hue: 165deg;
+    --aurora-sweep: -90deg;
+  }
+  to {
+    --aurora-hue: 230deg;
+    --aurora-sweep: 205deg;
+  }
+}
+@keyframes ui-aurora-blur {
+  0% {
+    filter: blur(1px);
+  }
+  16% {
+    filter: blur(9px);
+  }
+  27% {
+    filter: blur(5px);
+  }
+  46% {
+    filter: blur(7px);
+  }
+  100% {
+    filter: blur(1px);
+  }
+}

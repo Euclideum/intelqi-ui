@@ -1,0 +1,269 @@
+/* Catalogue cards: the tile, its frosted title band, the details under it, the artwork, their arrival.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* A catalogue card (shared/list/CatalogueCard.vue): a tile with the
+   picture, or the record's artwork, and only the title on a frosted band
+   along its foot (a tint, blurred and saturated, fading out upwards), then
+   the details under it on the page. Corners at 17px, with the squeeze of
+   every card. The title is 20px and bold, in white over the tile. */
+.ui-story {
+  --story-base: 1rem;
+  --dash-card-r: calc(var(--size-font) * 1.0625);
+  font-size: var(--story-base);
+  --story-text: rgb(255 255 255);
+  --story-tint: rgb(0 0 0 / 0.18);
+  --story-brightness: 0.95;
+  background-color: rgb(var(--dash-frame));
+  box-shadow: 0 3px 9px rgb(0 0 0 / 0.08);
+  color: var(--story-text);
+  isolation: isolate;
+}
+.ui-story-media > * {
+  transition: scale 0.6s var(--dash-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-catalogue-card]:hover .ui-story-media > * {
+    scale: 1.03;
+  }
+}
+.ui-story-protection {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: calc(100% + 3em);
+  background: var(--story-tint);
+  -webkit-backdrop-filter: blur(34px) brightness(var(--story-brightness)) saturate(1.6) contrast(1.1);
+  backdrop-filter: blur(34px) brightness(var(--story-brightness)) saturate(1.6) contrast(1.1);
+  -webkit-mask-image: linear-gradient(to top, #000 55%, rgb(0 0 0 / 0.75) 75%, rgb(0 0 0 / 0.35) 88%, transparent);
+  mask-image: linear-gradient(to top, #000 55%, rgb(0 0 0 / 0.75) 75%, rgb(0 0 0 / 0.35) 88%, transparent);
+  transition: -webkit-backdrop-filter 0.21s ease-in, backdrop-filter 0.21s ease-in;
+}
+[data-catalogue-card]:hover .ui-story {
+  --story-brightness: 0.88;
+}
+.ui-story-title {
+  color: var(--story-text);
+  font-size: 1.25em;
+  font-variation-settings: 'wght' 700;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  text-wrap: pretty;
+}
+
+/* The details under the tile, in the page's colours on the type ramp: the
+   meta line at 12px, the screen's own lines at 13px (the summary, the
+   people), and the footer at 14px with the chevron that leads in. */
+.ui-card-details {
+  color: rgb(var(--dash-500));
+  font-size: 0.8125rem;
+  line-height: 1.38;
+}
+.ui-card-meta {
+  height: 1.125rem;
+  color: rgb(var(--dash-500));
+  font-size: 0.75rem;
+  font-variation-settings: 'wght' 500;
+}
+.ui-card-meta:empty {
+  display: none;
+}
+.ui-card-body {
+  margin-top: 0.375rem;
+}
+.ui-card-body:empty {
+  display: none;
+}
+.ui-card-body > * {
+  flex-shrink: 0;
+}
+.ui-card-body :is(.text-p-sm, .text-p-xs, .text-sm, .text-xs, .text-base, .text-p-base) {
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+.ui-card-body :is(.text-ink-gray-5, .text-ink-gray-6) {
+  color: rgb(var(--dash-500));
+}
+.ui-card-body :is(.text-ink-gray-7, .text-ink-gray-8, .text-ink-gray-9) {
+  color: rgb(var(--dash-700));
+}
+.ui-card-body a:hover {
+  color: rgb(var(--dash-800));
+}
+.ui-card-foot {
+  color: rgb(var(--dash-800));
+  font-size: 0.875rem;
+  font-variation-settings: 'wght' 600;
+}
+/* Progress under a card: a thin bar in the text colour. */
+.ui-story-meter {
+  height: 0.3125em;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--dash-800) / 0.1);
+}
+.ui-story-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--dash-800));
+}
+/* The chevron at the end of a card's title: a frosted, see-through disc
+   with a white arrow, like the statuses. */
+.ui-story-step {
+  background: rgb(255 255 255 / 0.22);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+.ui-story-step + * {
+  color: rgb(255 255 255);
+}
+/* A status on the card: a small frosted pill. */
+.ui-story-chip {
+  display: inline-flex;
+  height: 1.75em;
+  align-items: center;
+  gap: 0.25em;
+  border-radius: 999px;
+  padding-inline: 0.75em;
+  background: rgb(0 0 0 / 0.28);
+  color: rgb(255 255 255);
+  font-size: 0.75em;
+  font-variation-settings: 'wght' 600;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+/* What stands in the card's top corner (a cohort's date). */
+.ui-story-corner {
+  color: var(--story-text);
+}
+
+/* A card's artwork when it has no picture: a vivid gradient in the record's
+   colour, with soft light circles laid over it in one of three layouts, like
+   the course pictures (shared/list/colours.ts, artClass). */
+.ui-art {
+  color: rgb(255 255 255);
+  --art-a: #3f4654;
+  --art-b: #6b7280;
+  --art-1: 12% 18%;
+  --art-2: 88% 72%;
+  --art-3: 64% 6%;
+  background:
+    radial-gradient(circle 9em at var(--art-1), rgb(255 255 255 / 0.16) 99%, transparent 100%),
+    radial-gradient(circle 12em at var(--art-2), rgb(255 255 255 / 0.12) 99%, transparent 100%),
+    radial-gradient(circle 6em at var(--art-3), rgb(255 255 255 / 0.1) 99%, transparent 100%),
+    linear-gradient(135deg, var(--art-a), var(--art-b));
+}
+.ui-art-v1 {
+  --art-1: 86% 14%;
+  --art-2: 8% 82%;
+  --art-3: 46% 52%;
+}
+.ui-art-v2 {
+  --art-1: 50% -4%;
+  --art-2: -4% 62%;
+  --art-3: 100% 96%;
+}
+.ui-art-blue {
+  --art-a: #4b5ff0;
+  --art-b: #1f9bea;
+}
+.ui-art-green {
+  --art-a: #12936a;
+  --art-b: #22c55e;
+}
+.ui-art-red {
+  --art-a: #d33a52;
+  --art-b: #ef6a2e;
+}
+.ui-art-orange {
+  --art-a: #ec6c1c;
+  --art-b: #f5ad2c;
+}
+.ui-art-amber {
+  --art-a: #d9820b;
+  --art-b: #f3bd3a;
+}
+.ui-art-yellow {
+  --art-a: #c99a0a;
+  --art-b: #ecc93c;
+}
+.ui-art-teal {
+  --art-a: #0e8689;
+  --art-b: #2cc3b5;
+}
+.ui-art-cyan {
+  --art-a: #0d78b4;
+  --art-b: #29bfe4;
+}
+.ui-art-purple {
+  --art-a: #8b3fd9;
+  --art-b: #d63fb4;
+}
+.ui-art-pink {
+  --art-a: #d63d86;
+  --art-b: #f4789f;
+}
+.ui-art-violet {
+  --art-a: #4f3fd6;
+  --art-b: #8a6cf2;
+}
+.ui-art-gray {
+  --art-a: #3f4654;
+  --art-b: #6b7280;
+}
+
+/* Floating panels (menus, selects, popovers): a close shadow that draws the
+   edge and a wide one that lifts the panel clear of the page, so a white
+   panel never blends into the white under it. */
+:root {
+  --dash-float-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.08), 0 14px 36px -6px rgb(0 0 0 / 0.22);
+}
+[data-theme='dark'] {
+  --dash-float-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.06), 0 2px 6px rgb(0 0 0 / 0.4), 0 16px 40px -6px rgb(0 0 0 / 0.65);
+}
+.dash-panel-shadow {
+  box-shadow: var(--dash-float-shadow);
+}
+
+.dash-scrollbar::-webkit-scrollbar {
+  display: block;
+  width: 0.25em;
+}
+.dash-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin-bottom: 0.75em;
+}
+.dash-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 0.25em;
+}
+.dash-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgb(var(--dash-tint) / 0.06);
+}
+.dash-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--dash-tint) / 0.12);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .dash-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--dash-tint) / 0.12) transparent;
+  }
+}
+
+/* A card arriving, as a system list inserts a row: it fades in as it grows
+   the last few percent to size, barely rising, on the calm spring, each a
+   moment after the one before (--i, its place, capped at the tenth). The
+   grid decides which cards come in (CardGrid.vue). */
+@media (prefers-reduced-motion: no-preference) {
+  .dash-appear {
+    animation: dash-appear var(--dash-spring-duration) var(--dash-spring) calc(var(--i, 0) * 0.028s) backwards;
+  }
+}
+
+@keyframes dash-appear {
+  from {
+    opacity: 0;
+    scale: 0.965;
+    translate: 0 0.375em;
+  }
+}

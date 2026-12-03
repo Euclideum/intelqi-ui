@@ -1,0 +1,214 @@
+/* Title sizes, the tactile press, card corners and their squeeze, panels lit from above.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The title sizes: a page's big centred title, a section's title, and a
+   panel's: 40, 28 and 20px. They are the only type that changes with the
+   window, stepping down on phones (734px and below). Set firmly bold, so a
+   page's headings and figures lead the eye over the text under them. */
+.ui-title-xl {
+  font-size: 2.5rem;
+  font-variation-settings: 'wght' 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.ui-title-l {
+  font-size: 1.75rem;
+  font-variation-settings: 'wght' 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.ui-title-ml {
+  font-size: 1.25rem;
+  font-variation-settings: 'wght' 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+@media (max-width: 734px) {
+  .ui-title-xl {
+    font-size: 2rem;
+  }
+  .ui-title-l {
+    font-size: 1.5rem;
+  }
+}
+
+.ui-heading {
+  font-variation-settings: 'wght' 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Light headings (Custom corner): titles and headings in the lighter
+   weights they had before. */
+:root[data-headings='light'] .ui-title-xl {
+  font-variation-settings: 'wght' 420;
+  letter-spacing: -0.05em;
+}
+:root[data-headings='light'] .ui-title-l {
+  font-variation-settings: 'wght' 420;
+}
+:root[data-headings='light'] .ui-title-ml {
+  font-variation-settings: 'wght' 440;
+  letter-spacing: -0.04em;
+}
+:root[data-headings='light'] .ui-heading {
+  font-variation-settings: 'wght' 500;
+}
+
+/* A tactile press: while held, the corners
+   morph to the opposite shape in six quick steps, with no scaling. Round
+   controls set --dash-press to a small radius so they tuck square instead.
+   dash-morph is the stepped radius transition on its own, for morphs driven
+   by hover or by an open state. */
+@media (prefers-reduced-motion: no-preference) {
+  /* No translate here: the magnetic lean drives it frame by frame on its own
+     spring (magnetic.ts), and a transition on top would make it lag and drift. */
+  .dash-morph,
+  .dash-press {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      border-radius 0.18s steps(6, jump-none) !important;
+  }
+  .dash-press:active {
+    border-radius: var(--dash-press, 0.9em);
+  }
+}
+
+/* A card's resting/hover corner radius, and what the squeeze sets on each
+   card as the page scrolls (useSqueeze.ts). Registered so they transition as
+   lengths, and as not inherited, so changing them restyles only the card. */
+@property --dash-card-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sq-top-f {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --sq-bot-f {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --sq-cut-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sq-cut-bot {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sq-cut-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --sq-cut-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* A card: its corners are the resting/hover radius plus a squeeze on the
+   edge of the view it is near. Where it has run under the shell's edge it is
+   clipped along that edge with the same rounded corners, so what shows is
+   always a rounded card, closing to a pill as it slips away. */
+.dash-squeeze {
+  --dash-card-r: calc(var(--size-font) * 0.8);
+  --dash-sq: calc(var(--size-font) * 0.25);
+  --dash-r-top: calc(var(--dash-card-r) + var(--dash-sq) * var(--sq-top-f, 0));
+  --dash-r-bot: calc(var(--dash-card-r) + var(--dash-sq) * var(--sq-bot-f, 0));
+  clip-path: inset(
+    var(--sq-cut-top, 0px) var(--sq-cut-end, 0px) var(--sq-cut-bot, 0px) var(--sq-cut-start, 0px) round
+      var(--dash-r-top) var(--dash-r-top) var(--dash-r-bot) var(--dash-r-bot)
+  );
+}
+[dir='rtl'] .dash-squeeze {
+  clip-path: inset(
+    var(--sq-cut-top, 0px) var(--sq-cut-start, 0px) var(--sq-cut-bot, 0px) var(--sq-cut-end, 0px) round
+      var(--dash-r-top) var(--dash-r-top) var(--dash-r-bot) var(--dash-r-bot)
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dash-squeeze {
+    transition:
+      --dash-card-r 0.18s steps(6, jump-none),
+      background-color 0.2s !important;
+  }
+}
+/* A framed panel that squeezes (the home's tiles and areas): it rests at the
+   panel's own radius, its corners follow the squeeze as its clipping does,
+   and in light its hairline is drawn just inside the edge, where the
+   clipping leaves it (records.css draws it outside). */
+.ui-frame.dash-squeeze {
+  --dash-card-r: 1em;
+  border-radius: var(--dash-r-top) var(--dash-r-top) var(--dash-r-bot) var(--dash-r-bot);
+}
+:root[data-finish='tiles'] .ui-frame.dash-squeeze {
+  --dash-card-r: 1.5em;
+  border-radius: var(--dash-r-top) var(--dash-r-top) var(--dash-r-bot) var(--dash-r-bot);
+}
+:root:not([data-theme='dark'], [data-finish='soft'], [data-finish='tiles']) .ui-frame.dash-squeeze {
+  box-shadow: inset 0 0 0 1px rgb(var(--dash-800) / 0.08);
+}
+/* Hovered, while the page is still, a card's corners tighten. */
+.ui-shell[data-dash-scrolling='false'] .group\/card:hover .dash-squeeze {
+  --dash-card-r: calc(var(--size-font) * 0.375);
+}
+
+/* A button, or a menu's panel, lit from above instead of outlined. dash-rim
+   is a 1px highlight inside the top edge, curving into the top corners;
+   dash-wash a faint wash of light over the top of the fill. The element
+   must be positioned. */
+.dash-rim {
+  isolation: isolate;
+}
+.dash-rim::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 var(--dash-rim);
+}
+.dash-wash {
+  background-image: linear-gradient(to bottom, var(--dash-wash), transparent);
+}
+
+.dash-key {
+  background-color: var(--dash-key);
+}
+
+/* Lists in rich text. Screens draw rich text with `prose-v3` alone, which
+   sets list spacing but not the markers (those come with `prose`), so bullets
+   and numbers vanished; and the framework's bullet colour is too pale to see.
+   Every rich text view and editor shows them in the muted text colour. */
+.prose-v3 :where(ul):not(:where([data-type='taskList'], .not-prose *)) {
+  list-style-type: disc;
+}
+.prose-v3 :where(ul ul):not(:where([data-type='taskList'], .not-prose *)) {
+  list-style-type: circle;
+}
+.prose-v3 :where(ol):not(:where(.not-prose *)) {
+  list-style-type: decimal;
+}
+/* Code blocks take the ink and a faint tint of the theme. The framework gives
+   them pale text on a dark box, and where a view lightened the box (lessons)
+   the code all but vanished; in dark mode the pair inverted the other way. */
+:is(.prose, .prose-v3) {
+  --tw-prose-bullets: rgb(var(--dash-500));
+  --tw-prose-counters: rgb(var(--dash-500));
+  --tw-prose-pre-code: rgb(var(--dash-800));
+  --tw-prose-pre-bg: rgb(var(--dash-tint) / 0.055);
+}
+.prose-v3 :where(li):not(:where(.not-prose *))::marker {
+  color: rgb(var(--dash-500));
+}

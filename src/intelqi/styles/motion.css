@@ -1,0 +1,294 @@
+/* The hero effects, soft scroll edges and page transitions.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The hero effects. The headline's light sweep (rays.ts,
+   UiRaysText): aqua near the light centre, blue further out. Until the
+   page's scripts run its text waits hidden, and fades in after a few
+   seconds if they never do. The field of dots has a file of its own
+   (dots.css), as the desk's home draws it too. */
+:root {
+  --ui-rays-inner: 42 240 210;
+  --ui-rays-outer: 0 166 255;
+}
+.ui-rays-pending {
+  opacity: 0;
+  animation: ui-rays-fallback 0.4s ease 4s forwards;
+}
+/* A page on its way out takes none of the light with it. */
+.ui-route-leave-active .ui-rays {
+  display: none;
+}
+@keyframes ui-rays-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Soft edges where something scrolls (.ui-scroll-fade, or v-scroll-fade in
+   scrollFade.ts; the lists of selects and comboboxes have them already):
+   the content itself fades to transparent towards an edge it has more
+   beyond, the fade growing over the first 2.25em of scroll and shrinking
+   over the last, as the page does on a phone (shell.css), so rows slip away
+   instead of being cut off and nothing is laid over them. Nothing fades
+   while everything fits. The fade takes the whole box with it, so it goes
+   on a list with no border or fill of its own (a framed list keeps its
+   frame on a box around it), and it hides anything inside the list drawn
+   outside it (the collapsed sidebar's tips), so such a list turns it off
+   while those show. */
+@property --ui-scroll-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ui-scroll-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll()) {
+  :is(.ui-scroll-fade, [data-reka-select-viewport], [data-reka-combobox-viewport]) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--ui-scroll-fade-start), #000 calc(100% - var(--ui-scroll-fade-end)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--ui-scroll-fade-start), #000 calc(100% - var(--ui-scroll-fade-end)), transparent);
+    animation:
+      ui-scroll-fade-start linear both,
+      ui-scroll-fade-end linear both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range: 0 2.25em, calc(100% - 2.25em) 100%;
+  }
+}
+@keyframes ui-scroll-fade-start {
+  from {
+    --ui-scroll-fade-start: 0px;
+  }
+  to {
+    --ui-scroll-fade-start: 2.25em;
+  }
+}
+@keyframes ui-scroll-fade-end {
+  from {
+    --ui-scroll-fade-end: 2.25em;
+  }
+  to {
+    --ui-scroll-fade-end: 0px;
+  }
+}
+
+/* Pages come and go (App.vue). The one leaving gets out of the way at once:
+   a quick fade with a hair of shrink and blur, on an ease-in. The next comes
+   into focus as it rises: from a soft blur, a little lower and a hair
+   smaller, on a long ease-out that settles without a bump, and its part of
+   the top bar comes in a control at a time. Only opacity, transforms and a brief blur move, so nothing
+   reflows while it plays. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-route-enter-active {
+    transition:
+      opacity 0.42s cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      scale 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.36s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: opacity, translate, scale, filter;
+  }
+  .ui-route-leave-active {
+    transition:
+      opacity 0.18s cubic-bezier(0.4, 0, 1, 1),
+      translate 0.18s cubic-bezier(0.4, 0, 1, 1),
+      scale 0.18s cubic-bezier(0.4, 0, 1, 1),
+      filter 0.18s cubic-bezier(0.4, 0, 1, 1);
+    will-change: opacity, translate, scale, filter;
+  }
+  .ui-route-enter-from {
+    opacity: 0;
+    translate: 0 0.875em;
+    scale: 0.992;
+    filter: blur(6px);
+  }
+  .ui-route-leave-to {
+    opacity: 0;
+    translate: 0 -0.25em;
+    scale: 0.996;
+    filter: blur(3px);
+  }
+  /* The page's part of the top bar comes in a control at a time, each rising
+     out of a soft blur after the one before it, as the calendar's line does
+     (UiTextAnimate). */
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * :is(h1, a, button, label, [data-crumbs] > span, [data-slot='tab-buttons']):not(:is(h1, a, button, label, [data-slot='tab-buttons']) *) {
+    animation: ui-text-blur-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * :is(h1, a, button, label, [data-crumbs] > span, [data-slot='tab-buttons']):nth-child(2):not(:is(h1, a, button, label, [data-slot='tab-buttons']) *) {
+    animation-delay: 0.06s;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * :is(h1, a, button, label, [data-crumbs] > span, [data-slot='tab-buttons']):nth-child(3):not(:is(h1, a, button, label, [data-slot='tab-buttons']) *) {
+    animation-delay: 0.12s;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * :is(h1, a, button, label, [data-crumbs] > span, [data-slot='tab-buttons']):nth-child(4):not(:is(h1, a, button, label, [data-slot='tab-buttons']) *) {
+    animation-delay: 0.18s;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * :is(h1, a, button, label, [data-crumbs] > span, [data-slot='tab-buttons']):nth-child(5):not(:is(h1, a, button, label, [data-slot='tab-buttons']) *) {
+    animation-delay: 0.24s;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * :is(h1, a, button, label, [data-crumbs] > span, [data-slot='tab-buttons']):nth-child(6):not(:is(h1, a, button, label, [data-slot='tab-buttons']) *) {
+    animation-delay: 0.30s;
+  }
+}
+
+/* Reduce motion (Settings, Custom corner; motion.ts): every transition and
+   animation, entries and hovers included, reaches its end at once and
+   without waiting, so things change rather than move. They still end, so
+   anything waiting for them to finish carries on. Loading indicators keep
+   turning, so a wait still shows. */
+:root[data-motion='reduced'] *:not(.animate-spin),
+:root[data-motion='reduced'] *:not(.animate-spin)::before,
+:root[data-motion='reduced'] *:not(.animate-spin)::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Loading icons: a loader icon turning as a loading sign, the framework's
+   own included, is drawn as the loading indicator (UiLoadingIndicator.vue):
+   its shapes, turning and changing by themselves (loadingMask.ts). With
+   less motion it keeps one shape, still turning. */
+.lucide-loader-circle.animate-spin {
+  animation: none;
+  -webkit-mask-image: var(--ui-loading-mask);
+  mask-image: var(--ui-loading-mask);
+}
+:root[data-motion='reduced'] .lucide-loader-circle.animate-spin {
+  -webkit-mask-image: var(--ui-loading-mask-still);
+  mask-image: var(--ui-loading-mask-still);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lucide-loader-circle.animate-spin {
+    -webkit-mask-image: var(--ui-loading-mask-still);
+    mask-image: var(--ui-loading-mask-still);
+  }
+}
+
+/* What a top bar button shows, changing with the page (the search's words,
+   the bell and the back arrow): the old blurs and fades out quickly, a
+   little smaller; then the new blurs in, growing to its size as it
+   sharpens. The button itself, and a sign both show, hold still. Marked
+   data-face inside a <Transition name="ui-face">, or traded by class. */
+.ui-face-off {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-face-leave-active [data-face],
+  .ui-face-leave-active[data-face],
+  .ui-face-traded.ui-face-off {
+    animation: ui-face-out 0.14s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  .ui-face-enter-active [data-face],
+  .ui-face-enter-active[data-face] {
+    animation: ui-face-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.02s both;
+  }
+  /* Traded in place (the bell and the back arrow stand on one spot): the
+     new one comes in as the old one goes, a cross-fade, so the button is
+     never empty between them. */
+  .ui-face-traded.ui-face-on {
+    animation: ui-face-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) 0.03s both;
+  }
+}
+@keyframes ui-face-out {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+    scale: 0.96;
+  }
+}
+@keyframes ui-face-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    scale: 0.7;
+  }
+}
+
+/* A row of a list that has been reordered (the `move-class` of Vue's
+   TransitionGroup, which measures where each row was and where it is now):
+   it glides from its old place to its new one on the calm spring, as system
+   lists move their rows. Only while moving, so it replaces any transition
+   the row has of its own for that moment. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-move {
+    transition: transform var(--dash-spring-duration) var(--dash-spring) !important;
+  }
+}
+
+/* One question giving way to the next (the test player, Vue's Transition
+   `ui-question`): the one leaving blurs out and draws back a hair; the next
+   comes out of a blur a little small, swells just past its size, dips and
+   settles, as a pressed glass button does while its content blurs. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-question-leave-active {
+    animation: ui-question-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  .ui-question-enter-active {
+    animation: ui-question-in 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes ui-question-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    scale: 0.985;
+  }
+}
+@keyframes ui-question-in {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    scale: 0.965;
+  }
+  38% {
+    opacity: 1;
+    filter: blur(2px);
+    scale: 1.012;
+  }
+  68% {
+    filter: blur(0);
+    scale: 0.997;
+  }
+  100% {
+    filter: blur(0);
+    scale: 1;
+  }
+}
+
+/* The lesson's outline beside it (LessonPlayerScreen): put away or brought
+   back, its column narrows or widens and the page's measure with it, so the
+   lesson slides over rather than jumping; the outline blurs out drawing
+   toward the edge, or blurs in from it. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-outline-grid {
+    transition:
+      max-width 0.5s var(--dash-ease),
+      grid-template-columns 0.5s var(--dash-ease),
+      column-gap 0.5s var(--dash-ease);
+  }
+  .ui-outline-enter-active {
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+      filter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+  }
+  .ui-outline-leave-active {
+    transition:
+      opacity 0.22s cubic-bezier(0.4, 0, 1, 1),
+      transform 0.3s cubic-bezier(0.4, 0, 1, 1),
+      filter 0.22s cubic-bezier(0.4, 0, 1, 1);
+  }
+  .ui-outline-enter-from,
+  .ui-outline-leave-to {
+    opacity: 0;
+    transform: translateX(1.5rem) scale(0.98);
+    filter: blur(8px);
+  }
+  [dir='rtl'] .ui-outline-enter-from,
+  [dir='rtl'] .ui-outline-leave-to {
+    transform: translateX(-1.5rem) scale(0.98);
+  }
+}

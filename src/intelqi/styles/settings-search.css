@@ -1,0 +1,223 @@
+/* The settings search (settingsSearch.ts): the field above the areas, the
+   results in their place while it has words in it, and the spotlight on an
+   option opened from them. The learning app's settings and the desk's
+   settings dialogs both draw it.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The field: a quiet round pill as wide as the list, that tucks square
+   while it is typed in. A key cap names "/" until there is something to
+   clear. */
+.ui-settings-search-bar {
+  flex-shrink: 0;
+  padding: 0.5em 0.5em 0.25em;
+}
+.ui-settings-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  height: 2.5em;
+  margin: 0;
+  padding-inline: 0.75em 0.375em;
+  border-radius: 1.5em;
+  background-color: rgb(var(--dash-tint) / 0.055);
+  color: rgb(var(--dash-500));
+  cursor: text;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-settings-search {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-radius 0.18s steps(6, jump-none);
+  }
+}
+.ui-settings-search:is(:hover, :focus-within) {
+  background-color: rgb(var(--dash-tint) / 0.09);
+}
+.ui-settings-search:focus-within {
+  border-radius: 0.4em;
+}
+.ui-settings-search-icon {
+  flex-shrink: 0;
+  width: 1.125em;
+  height: 1.125em;
+}
+.ui-settings-search > input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  appearance: none;
+  color: rgb(var(--dash-800));
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+}
+.ui-settings-search > input:focus {
+  box-shadow: none;
+  outline: none;
+}
+.ui-settings-search > input::placeholder {
+  color: rgb(var(--dash-500));
+}
+.ui-settings-search > input::-webkit-search-cancel-button {
+  display: none;
+}
+.ui-settings-search-clear {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--dash-500));
+  outline: none;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.ui-settings-search-clear > * {
+  width: 0.875em;
+  height: 0.875em;
+}
+.ui-settings-search-clear:hover {
+  background-color: rgb(var(--dash-800) / 0.06);
+  color: rgb(var(--dash-800));
+}
+.ui-settings-search-clear:focus-visible {
+  box-shadow: 0 0 0 2px rgb(var(--dash-800) / 0.2);
+}
+.ui-settings-search-key {
+  flex-shrink: 0;
+  margin-inline-end: 0.25em;
+  padding: 0.15em 0.45em;
+  border-radius: 0.375em;
+  background-color: rgb(var(--dash-800) / 0.06);
+  box-shadow: none;
+  color: rgb(var(--dash-500));
+  font-family: inherit;
+  font-size: 0.75rem;
+}
+
+/* A result: the area's icon, the name with the typed words in bold, and
+   where it sits. The one Enter opens is faintly filled, the one opened (while
+   its area is showing) filled as an open area is. */
+.ui-settings-hit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625em;
+  padding: 0.5em 0.75em;
+  border-radius: 0.625em;
+  color: rgb(var(--dash-800));
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.ui-settings-hit[aria-selected='true'] {
+  background-color: rgb(var(--dash-tint) / 0.04);
+}
+.ui-settings-hit[data-opened] {
+  background-color: rgb(var(--dash-tint) / 0.08);
+}
+[data-theme='dark'] .ui-settings-hit[data-opened] {
+  background-color: rgb(var(--dash-tint) / 0.1);
+}
+.ui-settings-hit-icon {
+  flex-shrink: 0;
+  width: 1.125em;
+  height: 1.125em;
+  margin-top: 0.125em;
+  color: rgb(var(--dash-500));
+}
+.ui-settings-hit-text {
+  flex: 1;
+  min-width: 0;
+}
+.ui-settings-hit-title,
+.ui-settings-hit-context {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.ui-settings-hit-title {
+  font-size: 0.875rem;
+}
+.ui-settings-hit-title mark {
+  padding: 0;
+  background: transparent;
+  color: rgb(var(--dash-800));
+  font-weight: 650;
+}
+.ui-settings-hit-context {
+  margin-top: 0.125em;
+  color: rgb(var(--dash-500));
+  font-size: 0.75rem;
+}
+.ui-settings-no-hits {
+  margin: 0;
+  padding: 0.5em 1.1em;
+  color: rgb(var(--dash-500));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* An option opened from the results: a bar in the accent gradient grows at
+   the row's edge and its label is marked in the accent colour, as a find on
+   the page would be; both fade after a moment. */
+.ui-spotlight {
+  position: relative;
+}
+.ui-spotlight::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.75rem;
+  inset-inline-start: -0.875rem;
+  width: 3px;
+  border-radius: 999px;
+  background-image: linear-gradient(to bottom, var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+  animation: ui-spotlight-bar 2.4s var(--dash-ease) both;
+}
+.ui-spotlight [data-form-row-label] {
+  margin-inline: -0.375em;
+  border-radius: 0.375em;
+  padding-inline: 0.375em;
+  animation: ui-spotlight-label 2.4s var(--dash-ease) both;
+}
+@keyframes ui-spotlight-bar {
+  0% {
+    opacity: 0;
+    scale: 1 0;
+  }
+  15%,
+  65% {
+    opacity: 1;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1 1;
+  }
+}
+@keyframes ui-spotlight-label {
+  0%,
+  100% {
+    background-color: rgb(var(--dash-accent) / 0);
+  }
+  15%,
+  65% {
+    background-color: rgb(var(--dash-accent) / 0.1);
+    color: rgb(var(--dash-accent));
+  }
+}

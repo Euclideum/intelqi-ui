@@ -1,0 +1,187 @@
+/* The accent gradient on pills, the logo's glow, the split pill, text animation, gradient icons, the unread dot.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The accent gradient on a pill or chip, with white text. */
+/* A raised surface, in place of the accent gradient on every control that
+   wore it (primary pills, chips that are on, the lesson's next step): the
+   surface colour lifted by a soft shadow and a hairline, the label in the
+   text colour, and only its icons in the accent gradient, as Home's
+   Teaching and Learning switch. */
+.ui-raised {
+  background-color: var(--raised-bg);
+  background-image: none;
+  color: rgb(var(--dash-800));
+  box-shadow: var(--raised-shadow);
+  transition-property: background-color, color, box-shadow;
+}
+.ui-raised:hover {
+  background-color: var(--raised-bg-hover);
+  box-shadow: var(--raised-shadow-hover);
+}
+.ui-raised [class*='lucide-'] {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+}
+
+.ui-gradient {
+  background-image: var(--dash-gradient);
+  color: rgb(255 255 255);
+}
+.ui-gradient:hover {
+  background-image: var(--dash-gradient-strong);
+}
+
+/* The sidebar logo's mark (UiMark): its gradient's stops are the text colour
+   at rest, so it looks solid; pointed at, they turn to the accent colours,
+   deep enough to hold on the shell, lighter teal at its heart turning to
+   blue at its edges, like a glow from within. The dark theme takes brighter
+   ones. */
+.ui-glow-from,
+.ui-glow-mid,
+.ui-glow-to {
+  stop-color: currentColor;
+  transition: stop-color 0.9s cubic-bezier(0.45, 0, 0.25, 1);
+}
+/* The glow spreads from the heart outwards. */
+.ui-glow-mid {
+  transition-delay: 0.08s;
+}
+.ui-glow-to {
+  transition-delay: 0.16s;
+}
+.ui-logo:is(:hover, :focus-visible) .ui-glow-from {
+  stop-color: hsl(171 78% 44%);
+}
+.ui-logo:is(:hover, :focus-visible) .ui-glow-mid {
+  stop-color: hsl(194 88% 42%);
+}
+.ui-logo:is(:hover, :focus-visible) .ui-glow-to {
+  stop-color: hsl(221 88% 52%);
+}
+[data-theme='dark'] .ui-logo:is(:hover, :focus-visible) .ui-glow-from {
+  stop-color: hsl(171 72% 56%);
+}
+[data-theme='dark'] .ui-logo:is(:hover, :focus-visible) .ui-glow-mid {
+  stop-color: hsl(194 85% 58%);
+}
+[data-theme='dark'] .ui-logo:is(:hover, :focus-visible) .ui-glow-to {
+  stop-color: hsl(221 90% 66%);
+}
+
+/* A split pill (the list pages' New with its chevron): two pills, and one
+   gradient running across the pair, each showing its own stretch of it. */
+.ui-split-start,
+.ui-split-end {
+  background-size: var(--split-w, 100%) 100%;
+}
+.ui-split-start,
+[dir='rtl'] .ui-split-end {
+  background-position: 0 0;
+}
+.ui-split-end,
+[dir='rtl'] .ui-split-start {
+  background-position: 100% 0;
+}
+
+/* The accent gradient itself, built on each element that wears it, so its
+   angle can differ from one to the next (gradient.ts sets --grad-angle). */
+.ui-gradient,
+.ui-split-start,
+.ui-split-end,
+[data-slot='tab-buttons'] [data-slot='tab-indicator'],
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-10 {
+  --dash-gradient: linear-gradient(var(--grad-angle, 120deg), var(--dash-grad-a), var(--dash-grad-b));
+  --dash-gradient-strong: linear-gradient(var(--grad-angle, 120deg), var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+}
+
+/* Text coming in a piece at a time (UiTextAnimate.vue): each word fades up
+   out of a soft blur, a beat after the one before. */
+.ui-text-piece {
+  display: inline-block;
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-text[data-animation='blurInUp'] .ui-text-piece {
+    animation: ui-text-blur-in-up 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ui-text[data-animation='blurIn'] .ui-text-piece {
+    animation: ui-text-blur-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ui-text[data-animation='fadeUp'] .ui-text-piece {
+    animation: ui-text-fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes ui-text-blur-in-up {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 0 0.35em;
+  }
+}
+@keyframes ui-text-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes ui-text-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+}
+
+/* An icon (drawn as a mask of its background) in the accent colour, solid:
+   the open destination's in the sidebar, and the open entry's in lists drawn
+   like it. */
+.ui-icon-gradient.ui-icon-gradient {
+  background-color: rgb(var(--dash-accent));
+  background-image: none;
+}
+
+/* The unread dot on the notifications bell: a small warm gradient, orange
+   into red, with a soft glow, that pops in when something arrives. */
+.ui-alert-dot {
+  background-image: linear-gradient(135deg, hsl(34 100% 56%), hsl(4 90% 56%));
+  box-shadow: 0 0 0.375em hsl(14 100% 56% / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-alert-dot {
+    animation: ui-alert-dot-in 0.45s var(--dash-ease) both;
+  }
+}
+@keyframes ui-alert-dot-in {
+  from {
+    scale: 0;
+  }
+}
+
+/* The primary action (New, the split pill, solid buttons): a soft wash of
+   the accent colour, no shadow and no outline, the label in the text colour
+   and its icons in the accent gradient. */
+.ui-primary {
+  background-color: rgb(var(--dash-accent) / 0.1);
+  background-image: none;
+  color: rgb(var(--dash-800));
+  box-shadow: none;
+  transition-property: background-color, color;
+}
+.ui-primary:hover {
+  background-color: rgb(var(--dash-accent) / 0.16);
+}
+.ui-primary [class*='lucide-'] {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+}
+
+/* The product's name beside its mark (UiWordmark with no outlined wordmark,
+   the docs' brand): set as the IntelQI website sets it, in Be Vietnam Pro at
+   its medium weight, tracked tight. Inter stands in where the face is not
+   loaded. */
+.ui-wordmark {
+  font-family: 'Be Vietnam Pro', var(--font-stack, 'InterVariable', 'Inter', ui-sans-serif, system-ui, sans-serif);
+  font-weight: 500;
+  font-variation-settings: normal;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}

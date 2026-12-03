@@ -1,0 +1,483 @@
+/* Buttons, list rows, the gliding highlight, colour transitions, scrollbars, segmented tabs and Home's switch.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* Buttons, everywhere: every framework Button takes the controls'
+   look. Its base classes (inline-flex items-center justify-center gap-2
+   transition-colors shrink-0) mark it, so this reaches the framework's own
+   dialogs and alerts too. Pills, circles when they hold only an icon, sized
+   in rem so they follow the scaling system; pressed, the corners tuck square
+   in six quick steps (dash-press). Solid is the dark primary pill (light in
+   the dark theme), subtle and ghost the quiet tinted pill, outline a raised
+   pill lit from above instead of a border. They lean to the pointer
+   (magnetic.ts, installMagnetic). At rest the corners are exactly half the
+   height (--button-h), so every step of the press shows; a larger radius
+   would look the same until the last step and snap. */
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0 {
+  --button-h: 2.25rem;
+  position: relative;
+  height: var(--button-h);
+  gap: 0.375rem;
+  padding-inline: 1rem;
+  border-radius: calc(var(--button-h) / 2);
+  border-width: 0;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s,
+    border-radius 0.18s steps(6, jump-none);
+}
+/* A button the framework floats in a corner (a card's or an alert's dismiss
+   cross, a dialog's close) keeps its place there. */
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.absolute {
+  position: absolute;
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:is(.h-6) {
+  --button-h: 1.75rem;
+  padding-inline: 0.75rem;
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:is(.h-7) {
+  --button-h: 2rem;
+  padding-inline: 0.875rem;
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:is(.h-10) {
+  --button-h: 2.75rem;
+  padding-inline: 1.25rem;
+}
+/* Only an icon: a circle. */
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:is(.w-6, .w-7, .w-8, .w-10) {
+  width: auto;
+  aspect-ratio: 1;
+  padding-inline: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:active {
+    border-radius: 0.625rem;
+  }
+}
+/* Solid buttons (the primary action) wear the primary pills' accent wash,
+   as .ui-primary, with no shadow. */
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-10 {
+  background-color: rgb(var(--dash-accent) / 0.1);
+  background-image: none;
+  color: rgb(var(--dash-800));
+  box-shadow: none;
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-10:hover {
+  background-color: rgb(var(--dash-accent) / 0.16);
+  box-shadow: none;
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-10 [class*='lucide-'] {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-2:not(:disabled) {
+  background-color: rgb(var(--dash-tint) / 0.07);
+  color: rgb(var(--dash-800));
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-surface-gray-2:not(:disabled):hover {
+  background-color: rgb(var(--dash-tint) / 0.12);
+}
+/* Outlined buttons lose their outline: the quiet tinted fill of the other
+   secondary buttons, in their own text colour (red stays red). */
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.border:is(.border-outline-gray-2, .border-outline-blue-1, .border-outline-green-3, .border-outline-red-1) {
+  border-color: transparent;
+  background-color: rgb(var(--dash-tint) / 0.07);
+  box-shadow: none;
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.border.border-outline-gray-2 {
+  color: rgb(var(--dash-800));
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.border:is(.border-outline-gray-2, .border-outline-blue-1, .border-outline-green-3, .border-outline-red-1):hover {
+  border-color: transparent;
+  background-color: rgb(var(--dash-tint) / 0.12);
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-transparent {
+  color: rgb(var(--dash-800));
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0.bg-transparent:hover {
+  background-color: rgb(var(--dash-tint) / 0.07);
+}
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:disabled {
+  opacity: 0.5;
+}
+
+/* Lists (the shared list page's table), drawn as the dashboard rows and
+   sized from the scaling system in em: small quiet labels for the columns,
+   tall rounded rows with no lines between them and a quiet tint under the
+   pointer, titles at the dashboard's body size and everything else quieter
+   and a step smaller. Badges keep their own colours. */
+.ui-list {
+  /* Room between the columns, and rows that breathe: taller, with space
+     above and below two-line cells, the header clear of the first row. */
+  --list-gap: 1rem;
+  font-size: var(--size-font);
+}
+.ui-list [data-slot='list-header'] {
+  height: 2.75em;
+  margin-bottom: 0.25rem;
+  color: rgb(var(--dash-500));
+  font-size: 0.75rem;
+  font-variation-settings: 'wght' 480;
+  letter-spacing: -0.005em;
+}
+.ui-list [data-slot='list-header-border'],
+.ui-list [data-slot='list-divider'] {
+  border-color: transparent;
+}
+.ui-list [data-slot='list-row'] {
+  min-height: 4.25em;
+  padding-block: 0.5rem;
+  border-radius: 0.75em;
+  color: rgb(var(--dash-800));
+  transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ui-list [data-slot='list-row']:hover {
+  background-color: var(--dash-hover);
+}
+.ui-list [data-slot='list-row'] :is(.text-base, .text-p-base, .text-base-medium, .text-base-semibold, .text-p-base-medium, .text-sm-medium):not([class*='bg-']) {
+  font-size: 1em;
+  letter-spacing: -0.01em;
+}
+.ui-list [data-slot='list-row'] :is(.text-base-medium, .text-base-semibold, .text-p-base-medium, .text-sm-medium):not([class*='bg-']) {
+  color: rgb(var(--dash-800));
+  font-variation-settings: 'wght' 500;
+}
+.ui-list [data-slot='list-row'] :is(.text-p-sm, .text-sm, .text-p-xs, .text-xs):not([class*='bg-']) {
+  color: rgb(var(--dash-500));
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+/* Gliding rows (glide.ts): one highlight per list of the framework's rows,
+   behind them, gliding on the glide curve. The rows' own hover and
+   highlight colour gives way to it; a chosen or open row keeps its own. */
+[data-glide-host] {
+  isolation: isolate;
+}
+.ui-glide-mark {
+  /* Drawn although marked hidden (glide.ts). */
+  display: block !important;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-color: var(--dash-hover);
+  transition:
+    translate 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-theme='dark'] .ui-glide-mark {
+  background-color: rgb(255 255 255 / 0.07);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-glide-mark {
+    transition: opacity 0.18s;
+  }
+}
+[data-glide-host] [data-glide-row]:is(:hover, :focus, [data-highlighted]):not([data-state='checked'], [data-state='open'], [data-state='active'], [data-selected], [aria-current]),
+/* The search palette calls its highlighted row active; the highlight is
+   still the glide's. */
+[data-glide-host] [data-slot='command-palette-item'][data-state='active'] {
+  background-color: transparent !important;
+}
+
+/* Everything else that answers the pointer fades its colours in and out
+   on the same curve, instead of snapping. Anything with a transition of its
+   own keeps it. */
+:where(button, a, summary, label, [role='button'], [role='tab'], [role='radio'], [role='switch'], [role='checkbox']) {
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: 0.18s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* What comes in once it is known (the sidebar's sections): it fades up. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-fade-in {
+    animation: ui-fade-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Scrollbars, everywhere, as the sidebar's (dash-scrollbar): thin, out of
+   sight until the pointer is over what scrolls, in the dashboard's tint. The
+   framework's own scroll areas draw theirs, and take the same look. */
+::-webkit-scrollbar {
+  width: 0.25rem;
+  height: 0.25rem;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 0.25rem;
+  background: transparent;
+}
+:hover::-webkit-scrollbar-thumb {
+  background: rgb(var(--dash-tint) / 0.06);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--dash-tint) / 0.12);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--dash-tint) / 0.12) transparent;
+  }
+}
+/* Something that scrolls inside rounded corners of its own (`ui-round-scroll`,
+   the test player's page): its scrollbar stops short of them at both ends. */
+.ui-round-scroll::-webkit-scrollbar-track {
+  margin-block: 1em;
+}
+[data-slot='scroll-area-scrollbar'] {
+  padding: 0.0625rem !important;
+}
+[data-slot='scroll-area-scrollbar'][data-orientation='vertical'] {
+  width: 0.375rem !important;
+}
+[data-slot='scroll-area-scrollbar'][data-orientation='horizontal'] {
+  height: 0.375rem !important;
+}
+[data-slot='scroll-area-thumb'] {
+  border-radius: 0.25rem !important;
+  background-color: rgb(var(--dash-tint) / 0.1) !important;
+}
+[data-slot='scroll-area-thumb']:hover {
+  background-color: rgb(var(--dash-tint) / 0.16) !important;
+}
+
+/* Tabs (the framework's TabButtons), as a segmented pill: a quiet
+   tinted track, the chosen tab a dark pill (light in the dark theme) that
+   glides to it on the glide curve, the others in the muted colour,
+   brightening under the pointer. */
+[data-slot='tab-buttons'] {
+  gap: 0.125rem;
+  padding: 0.25rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgb(var(--dash-tint) / 0.055) !important;
+  box-shadow: none !important;
+}
+[data-slot='tab-buttons'] [data-slot='tab-indicator'] {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--raised-bg) !important;
+  box-shadow: var(--raised-shadow) !important;
+  transition-duration: 0.3s !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+[data-slot='tab-buttons'] [data-slot='tab-button'] {
+  border-radius: 999px !important;
+}
+[data-slot='tab-buttons'] [data-slot='tab-button'] > * {
+  height: 2.25rem;
+  padding-inline: 1rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgb(var(--dash-500)) !important;
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+/* The label sits in the middle with room for its descenders: the tab's own
+   padding and tight line, cut by its truncation, clipped them when scaled. */
+[data-slot='tab-buttons'] [data-slot='tab-button'] > * {
+  align-items: center;
+  padding-block: 0 !important;
+}
+[data-slot='tab-buttons'] [data-slot='tab-button'] .truncate {
+  line-height: 1.4;
+}
+[data-slot='tab-buttons'] [data-slot='tab-button']:hover > * {
+  color: rgb(var(--dash-800)) !important;
+}
+[data-slot='tab-buttons'] [data-slot='tab-button'][data-state='active'] > * {
+  color: rgb(var(--dash-800)) !important;
+}
+[data-slot='tab-buttons'] [data-slot='tab-button'][data-state='active'] [class*='lucide-'] {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+}
+
+/* Home's Teaching and Learning switch: a quiet track with no outline, the
+   chosen side a raised surface (not the accent slab the other switches
+   wear) with its label in the text colour and only its icon in the accent
+   gradient, as the sidebar marks the open destination; the other side
+   muted, brightening under the pointer. */
+[data-home-switch][data-slot='tab-buttons'],
+[data-home-switch] [data-slot='tab-buttons'] {
+  background: rgb(var(--dash-tint) / 0.055) !important;
+  box-shadow: none !important;
+}
+[data-home-switch] [data-slot='tab-indicator'] {
+  background: var(--raised-bg) !important;
+  box-shadow: var(--raised-shadow) !important;
+}
+[data-home-switch] [data-slot='tab-button'] > * {
+  gap: 0.4375rem;
+}
+[data-home-switch] [data-slot='tab-button'][data-state='active'] > * {
+  color: rgb(var(--dash-800)) !important;
+}
+[data-home-switch] [data-slot='tab-button'] [class*='lucide-'] {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  transition: opacity 0.2s;
+}
+[data-home-switch] [data-slot='tab-button'][data-state='active'] [class*='lucide-'] {
+  background-color: transparent;
+  background-image: linear-gradient(135deg, var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+}
+
+/* A switch that belongs to the whole page (Home's Teaching and Learning)
+   stands in the middle of the top bar, as tall as its pills. The bar's row
+   then lays out in three columns: the switch stays on the bar's centre
+   while both sides fit, and moves aside for whichever side is wider rather
+   than running under it. The row reaches into the room kept for the shell's
+   search so that its middle is the bar's; its last column keeps clear of
+   the search. */
+@media (min-width: 62rem) {
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * > :has(> .ui-top-center) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+    align-items: center;
+    column-gap: 1em;
+    margin-inline-end: calc(2em - var(--ui-top-reserve));
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * > :has(> .ui-top-center) > :last-child {
+    justify-content: flex-end;
+    padding-inline-end: calc(var(--ui-top-reserve) - 2em);
+  }
+  .ui-top-center {
+    justify-self: center;
+    width: fit-content;
+  }
+}
+/* Narrower, the bar holds only the page's own controls, so its row is three
+   columns of which the outer two match: the switch stands on the true
+   centre, whatever stands at its start (the learner's streak). */
+@media not all and (min-width: 62rem) {
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * > :has(> .ui-top-center) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.75em;
+  }
+  .ui-shell [data-slot='desktop-shell-content'] > :first-child > * > :has(> .ui-top-center) > :last-child {
+    justify-content: flex-end;
+  }
+  .ui-top-center {
+    justify-self: center;
+    width: fit-content;
+  }
+}
+@media (min-width: 62rem) {
+  .ui-top-center[data-slot='tab-buttons'],
+  .ui-top-center [data-slot='tab-buttons'] {
+    height: 2.625rem;
+  }
+  .ui-top-center [data-slot='tab-button'] > * {
+    height: 2.125rem;
+    padding-inline: 1rem !important;
+    font-size: 0.875rem;
+  }
+}
+
+/* Buttons with a see-through fill (the tinted pills and squares, the
+   framework's subtle, outlined and solid buttons, switch tracks) blur what
+   passes behind them, so a field of dots or a scrolling page under them
+   reads as frosted glass rather than showing through. */
+.ui-glass,
+[data-slot='tab-buttons'],
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0:is(.bg-surface-gray-2, .bg-surface-gray-10, .border) {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Button labels, everywhere (the framework's buttons, solid ones included):
+   the app's regular text weight, not the framework's medium, which reads as
+   bold at the larger sizes. */
+:is(button, a).inline-flex.items-center.justify-center.gap-2.transition-colors.shrink-0 {
+  font-weight: 460;
+  font-variation-settings: 'wght' 460;
+}
+
+/* The page's switch in the middle of the logo bar (between phones and the
+   sidebar layout), as tall as the bar's buttons. */
+.ui-bar-switch[data-slot='tab-buttons'],
+.ui-bar-switch [data-slot='tab-buttons'] {
+  height: 2.625rem;
+}
+.ui-bar-switch [data-slot='tab-button'] > * {
+  height: 2.125rem;
+  padding-inline: 1rem !important;
+  font-size: 0.875rem;
+}
+
+/* Switches (the framework's Switch, a reka SwitchRoot): ON wears the accent
+   gradient so it reads at a glance; OFF keeps a clearly visible neutral
+   track, so the control never fades into the panel. The thumb stays white
+   in both. */
+[role='switch'][data-state='checked'] {
+  --dash-gradient: linear-gradient(var(--grad-angle, 120deg), var(--dash-grad-a), var(--dash-grad-b));
+  --dash-gradient-strong: linear-gradient(var(--grad-angle, 120deg), var(--dash-grad-a-strong), var(--dash-grad-b-strong));
+  background-color: rgb(var(--dash-accent));
+  background-image: var(--dash-gradient);
+}
+[role='switch'][data-state='checked']:enabled:hover {
+  background-image: var(--dash-gradient-strong);
+}
+[role='switch'][data-state='unchecked'] {
+  background-color: rgb(var(--dash-800) / 0.18);
+  background-image: none;
+}
+[role='switch'][data-state='unchecked']:enabled:hover {
+  background-color: rgb(var(--dash-800) / 0.26);
+}
+[role='switch']:disabled {
+  opacity: 0.45;
+}
+
+/* A quiet red button for an action that ends something (the test player's
+   End test): a light tint of red with red words, lighter again in the dark
+   theme so it reads on the dark frame. */
+:is(button, a).ui-danger-soft {
+  background-color: rgb(239 68 68 / 0.12) !important;
+  color: rgb(220 38 38) !important;
+}
+:is(button, a).ui-danger-soft:hover {
+  background-color: rgb(239 68 68 / 0.18) !important;
+}
+[data-theme='dark'] :is(button, a).ui-danger-soft {
+  background-color: rgb(248 113 113 / 0.2) !important;
+  color: rgb(252 165 165) !important;
+}
+[data-theme='dark'] :is(button, a).ui-danger-soft:hover {
+  background-color: rgb(248 113 113 / 0.28) !important;
+}
+
+/* Progress bars (the framework's Progress): the track, and the empty steps
+   of a stepped bar, are a see-through tint rather than a grey, so they
+   still show over a row's hover highlight or a tinted card instead of
+   melting into it. */
+[role='progressbar'].bg-surface-gray-2,
+[role='progressbar'] > .bg-surface-gray-2 {
+  background-color: rgb(var(--dash-tint) / 0.1);
+}
+/* What is filled (the bar, and the done steps of a stepped one) is in the
+   accent, as the app's other progress is, not the framework's near-black. */
+[role='progressbar'] .bg-surface-gray-10 {
+  background-color: rgb(var(--dash-accent));
+}

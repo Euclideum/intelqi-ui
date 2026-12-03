@@ -1,0 +1,62 @@
+/* The design system: the palette, the motion curves and the utilities.
+   The scaling is described in docs/scaling-system.md. The dark theme
+   switch is the framework's own ([data-theme="dark"]). Colours are RGB
+   channels so that Tailwind can add opacity to them (tailwind.config.js,
+   colors.dash).
+
+   Contrast: muted text (500) is at least 4.5:1 on the shell and on panels in
+   both themes; quiet marks (475) are decorative only.
+
+   The rules live in styles/, one file per area, and load in this order. The
+   order matters: where two rules reach the same element with the same
+   weight, the later one wins, so a new rule goes at the end of the file it
+   belongs to, or in a new file after the others. */
+
+/* The palette in light and dark, the motion curves, the base sizes and the content column. */
+@import './styles/tokens.css';
+/* The shell, the page view set into it, the top bar, page margins and bleeding card rows. */
+@import './styles/shell.css';
+/* Title sizes, the tactile press, card corners and their squeeze, panels lit from above. */
+@import './styles/foundations.css';
+/* Catalogue cards: the tile, its frosted title band, the details under it, the artwork, their arrival. */
+@import './styles/cards.css';
+/* Buttons, list rows, the gliding highlight, colour transitions, scrollbars, segmented tabs and Home's switch. */
+@import './styles/controls.css';
+/* The floating selection bar, underlined tabs and the sidebar groups when narrow. */
+@import './styles/page-parts.css';
+/* The hero effects, soft scroll edges and page transitions. */
+@import './styles/motion.css';
+/* The field of dots behind a hero (the desk's home draws it too). */
+@import './styles/dots.css';
+/* Quick search, the tab scroller, group labels, combobox lists, menus and their hover margin. */
+@import './styles/menus.css';
+/* The accent gradient on pills, the logo's glow, the split pill, text animation, gradient icons, the unread dot. */
+@import './styles/accents.css';
+/* Answer marks on quiz results, table column alignment and counts. */
+@import './styles/marks.css';
+/* The settings search: its field, its results and the spotlight on an option (the desk's settings dialogs draw it too). */
+@import './styles/settings-search.css';
+/* Tips for cut-off text, the select's list, outlined boxes drawn as panels, the light tip and the framework's tooltips. */
+@import './styles/tips.css';
+/* Tab rails, outline trees, the record editor's pill tabs, field rings and fields inside sections. */
+@import './styles/records.css';
+/* The phone menu wipe, the search folded and dropped open on a crowded bar, narrow card rows. */
+@import './styles/responsive.css';
+/* Badges, alerts and avatars in table rows. */
+@import './styles/status.css';
+/* Room under the last panel of a page, and quiz choices with their radio. */
+@import './styles/pages.css';
+/* The Custom corner's tiles appearance and the floating sidebar. */
+@import './styles/corner.css';
+/* Drawers: the panel sliding in from the right, or up from the bottom on phones. */
+@import './styles/drawer.css';
+/* The aurora: a burst of coloured light around a box's edge. */
+@import './styles/aurora.css';
+/* The glow: light inside a control's edge when pointed at, focused or open. */
+@import './styles/glow.css';
+/* The voice glow: light rising from a box's bottom edge, always changing. */
+@import './styles/voiceglow.css';
+/* Avatars: initials or a shape on a person's own soft colour. */
+@import './styles/avatar.css';
+/* What the browser would draw its own way: bare checkboxes and radios, number fields, sliders, colour wells, file fields, filled-in fields, folding sections. */
+@import './styles/native.css';

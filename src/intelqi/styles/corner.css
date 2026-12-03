@@ -1,0 +1,124 @@
+/* The Custom corner's tiles appearance and the floating sidebar.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The sidebar's own colour when it is drawn as a surface (tiles, or
+   floating): a step darker than the page in light, a step lighter in dark. */
+:root {
+  --dash-side: 246 246 246;
+}
+[data-theme='dark'] {
+  --dash-side: 24 24 24;
+}
+
+/* Tiles: panels and cards are flat soft grey tiles with round corners, no
+   edge and no shadow; a panel's inside takes the tile's own colour, so the
+   whole reads as one tile. */
+:root[data-finish='tiles']:not([data-theme='dark']) {
+  --dash-200: 245 245 245;
+  --dash-300: 245 245 245;
+  --dash-400: 236 236 236;
+  --dash-frame: 242 242 242;
+}
+/* In dark the tiles are a soft charcoal a step above the near-black page. */
+:root[data-finish='tiles'][data-theme='dark'] {
+  --dash-200: 30 30 30;
+  --dash-300: 30 30 30;
+  --dash-400: 52 52 52;
+  --dash-frame: 30 30 30;
+}
+:root[data-finish='tiles'] .ui-frame {
+  border-radius: 1.5em;
+  box-shadow: none;
+}
+/* A panel's inside (the page's colour in dark, white in light) is let go,
+   so the tile's colour runs through. */
+:root[data-finish='tiles'] .ui-frame > :is([class*='bg-dash-100'], [class*='bg-dash-300']) {
+  background-color: transparent;
+}
+:root[data-finish='tiles'] .ui-story {
+  box-shadow: none;
+}
+/* The framework's outlined boxes become tiles too. */
+:root[data-finish='tiles'] :is(div, section, article, aside, ul, ol, dl, li, a, form, fieldset, details, nav, header, footer)[class*='rounded-'].border:is(.border-outline-gray-1, .border-outline-gray-2, .border-outline-gray-3):not(.border-dashed, :has(.ProseMirror, [contenteditable='true'], > input, > textarea), .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) {
+  border-color: transparent;
+  background-color: rgb(var(--dash-200));
+  border-radius: 1.5rem;
+}
+
+@media (min-width: 62rem) {
+  /* Tiles: the sidebar is a darker surface the whole height of the window,
+     with no edge line; the open destination is a soft pill on it. */
+  :root[data-finish='tiles'] .ui-shell [data-app-sidebar] {
+    --dash-shell: var(--dash-side);
+    background-color: rgb(var(--dash-side)) !important;
+  }
+  :root[data-finish='tiles'] .ui-shell [data-app-sidebar]::after {
+    display: none;
+  }
+
+  /* Floating: the sidebar stands clear of the window's edges as a rounded
+     panel in its darker colour, with the page's own gap around it. */
+  :root[data-side='floating'] .ui-shell [data-app-sidebar] {
+    --dash-shell: var(--dash-side);
+    /* The window's height less the gaps above and below, so its foot stands
+       clear of the window's edge as its head does. */
+    height: calc(100% - 1em) !important;
+    margin-block: 0.5em;
+    margin-inline-start: 0.5em;
+    border-radius: 1.25em;
+    background-color: rgb(var(--dash-side)) !important;
+  }
+  /* Open, a little slimmer than the docked sidebar: 17em, its rows (16em)
+     with half an em either side. Folded, it keeps the docked sidebar's own
+     width and spacing, which centre its icons and its initial. */
+  :root[data-side='floating'] .ui-shell[data-dash-collapsed='false'] [data-app-sidebar] {
+    width: 17em !important;
+    padding-inline-start: 0;
+  }
+  /* The cards at its foot (UiSidebarCard) keep to the rows' edges. */
+  :root[data-side='floating'] .ui-shell[data-dash-collapsed='false'] [data-app-sidebar] :is([data-nav-list], [data-nav-foot]) {
+    padding-inline: 0.5em;
+  }
+  :root[data-side='floating'] .ui-shell [data-app-sidebar]::after {
+    display: none;
+  }
+  /* The gap above it moves everything in it down by half an em; the head
+     (the mark and the name) gives that half em back, so its middle stays on
+     the top bar's controls (UiShell.vue). */
+  :root[data-side='floating'] .ui-shell [data-sidebar-head] {
+    height: 4.5em !important;
+    padding-top: 1.5em !important;
+  }
+  :root[data-side='floating'] .ui-shell [data-slot='desktop-shell-content'] {
+    margin-inline-start: 0.5em;
+  }
+
+  /* On the sidebar's own surface the open destination is a faint pill just
+     off the surface's colour, and the highlight under the pointer is fainter
+     still, so the two together never turn a heavy grey. */
+  :root:is([data-finish='tiles'], [data-side='floating']) .ui-shell [data-app-sidebar] [data-glide][data-active='true'] {
+    background-color: rgb(var(--dash-tint) / 0.045);
+  }
+  [data-theme='dark']:is([data-finish='tiles'], [data-side='floating']) .ui-shell [data-app-sidebar] [data-glide][data-active='true'] {
+    background-color: rgb(var(--dash-tint) / 0.06);
+  }
+  :root:is([data-finish='tiles'], [data-side='floating']) .ui-shell [data-app-sidebar] li[role='presentation'][aria-hidden='true'] {
+    background-color: rgb(var(--dash-tint) / 0.03);
+  }
+}
+
+/* Menus (UiMenuPanel) stand out from a sidebar drawn as a surface: white in
+   light rather than a grey that blends into it, and a step above it in dark. */
+:root:is([data-finish='tiles'], [data-side='floating']) .ui-menu-panel {
+  background-color: rgb(var(--dash-100));
+}
+[data-theme='dark']:is([data-finish='tiles'], [data-side='floating']) .ui-menu-panel {
+  background-color: rgb(44 44 44);
+}
+
+/* Things stacked over each other on a panel (the learner's course
+   thumbnails) part with a ring in the panel's own colour; on a tile that
+   colour is the tile's grey, in both themes. */
+:root[data-finish='tiles'] .ui-frame .ui-stack-ring {
+  --tw-ring-color: rgb(var(--dash-200));
+}

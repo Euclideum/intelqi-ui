@@ -1,0 +1,56 @@
+/* Avatars (UiAvatar): a person's initials on a soft colour of their own.
+   Part of the design system (../ui.css), loaded in its place in the order.
+
+   Twenty tones: about half colourful (violet, red, orange, green, indigo,
+   cyan, lime, amber, pink, and a near-black ink), each a very pale ground
+   with deep, saturated initials; about half quiet (sage, slate, lavender,
+   mauve, mint grey, plum, rose grey, grape, storm, periwinkle), each a soft
+   muted ground with dark initials. An avatar takes the tone its name leads
+   to (UiAvatar), so a person keeps theirs everywhere. In dark the ground is
+   the tone's ink laid faintly over the panel and the initials a light
+   version of it, so they glow softly instead of shining. */
+
+.ui-avatar {
+  container-type: size;
+}
+.ui-avatar-face {
+  background-color: var(--avatar-bg);
+  color: var(--avatar-text);
+  font-size: 37cqmin;
+  font-variation-settings: 'wght' 560;
+  letter-spacing: 0;
+  line-height: 1;
+}
+[data-theme='dark'] .ui-avatar-face {
+  background-color: color-mix(in srgb, var(--avatar-ink) 26%, rgb(var(--dash-200)));
+  color: color-mix(in srgb, var(--avatar-ink) 42%, rgb(255 255 255));
+}
+
+.ui-avatar[data-tone='0'] { --avatar-bg: hsl(222 40% 96%); --avatar-text: hsl(230 55% 12%); --avatar-ink: hsl(228 40% 40%); }
+.ui-avatar[data-tone='1'] { --avatar-bg: hsl(248 88% 95%); --avatar-text: hsl(258 82% 38%); --avatar-ink: hsl(256 84% 62%); }
+.ui-avatar[data-tone='2'] { --avatar-bg: hsl(352 96% 95%); --avatar-text: hsl(350 82% 40%); --avatar-ink: hsl(350 82% 54%); }
+.ui-avatar[data-tone='3'] { --avatar-bg: hsl(28 92% 94%); --avatar-text: hsl(26 84% 38%); --avatar-ink: hsl(28 86% 52%); }
+.ui-avatar[data-tone='4'] { --avatar-bg: hsl(158 60% 93%); --avatar-text: hsl(160 56% 27%); --avatar-ink: hsl(158 50% 44%); }
+.ui-avatar[data-tone='5'] { --avatar-bg: hsl(236 84% 95%); --avatar-text: hsl(234 88% 30%); --avatar-ink: hsl(234 84% 52%); }
+.ui-avatar[data-tone='6'] { --avatar-bg: hsl(192 88% 95%); --avatar-text: hsl(194 70% 34%); --avatar-ink: hsl(192 84% 48%); }
+.ui-avatar[data-tone='7'] { --avatar-bg: hsl(76 92% 92%); --avatar-text: hsl(78 72% 26%); --avatar-ink: hsl(78 80% 40%); }
+.ui-avatar[data-tone='8'] { --avatar-bg: hsl(44 100% 93%); --avatar-text: hsl(38 80% 32%); --avatar-ink: hsl(44 96% 56%); }
+.ui-avatar[data-tone='9'] { --avatar-bg: hsl(328 82% 96%); --avatar-text: hsl(330 52% 38%); --avatar-ink: hsl(330 74% 66%); }
+.ui-avatar[data-tone='10'] { --avatar-bg: hsl(96 18% 91%); --avatar-text: hsl(96 12% 38%); --avatar-ink: hsl(96 14% 46%); }
+.ui-avatar[data-tone='11'] { --avatar-bg: hsl(208 20% 90%); --avatar-text: hsl(210 24% 24%); --avatar-ink: hsl(208 20% 40%); }
+.ui-avatar[data-tone='12'] { --avatar-bg: hsl(248 36% 92%); --avatar-text: hsl(256 70% 24%); --avatar-ink: hsl(256 50% 42%); }
+.ui-avatar[data-tone='13'] { --avatar-bg: hsl(276 22% 90%); --avatar-text: hsl(244 16% 26%); --avatar-ink: hsl(270 20% 40%); }
+.ui-avatar[data-tone='14'] { --avatar-bg: hsl(140 36% 91%); --avatar-text: hsl(244 14% 24%); --avatar-ink: hsl(140 24% 40%); }
+.ui-avatar[data-tone='15'] { --avatar-bg: hsl(206 18% 92%); --avatar-text: hsl(278 64% 27%); --avatar-ink: hsl(278 44% 44%); }
+.ui-avatar[data-tone='16'] { --avatar-bg: hsl(276 16% 92%); --avatar-text: hsl(344 80% 36%); --avatar-ink: hsl(344 70% 48%); }
+.ui-avatar[data-tone='17'] { --avatar-bg: hsl(266 58% 92%); --avatar-text: hsl(266 86% 30%); --avatar-ink: hsl(266 72% 48%); }
+.ui-avatar[data-tone='18'] { --avatar-bg: hsl(206 46% 90%); --avatar-text: hsl(232 42% 22%); --avatar-ink: hsl(220 40% 42%); }
+.ui-avatar[data-tone='19'] { --avatar-bg: hsl(262 92% 95%); --avatar-text: hsl(230 52% 20%); --avatar-ink: hsl(244 56% 50%); }
+
+/* Two letters only where they fit: under about 28px an avatar shows its
+   first letter alone. */
+@container (max-width: 27.5px) {
+  .ui-avatar-second {
+    display: none;
+  }
+}

@@ -1,0 +1,133 @@
+/* Tips for cut-off text, the select's list, outlined boxes drawn as panels, the light tip and the framework's tooltips.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* The whole of a text cut short with an ellipsis (overflowTip.ts), drawn like
+   the sidebar's tips: a small dark label that rises into place. */
+.ui-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  max-width: min(26rem, calc(100vw - 1.5rem));
+  border-radius: 0.5rem;
+  background-color: rgb(var(--dash-700));
+  padding: 0.375rem 0.625rem;
+  color: rgb(var(--dash-300));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.25rem;
+  transition:
+    opacity 0.2s var(--dash-ease),
+    translate 0.2s var(--dash-ease),
+    visibility 0.2s;
+}
+.ui-tip[data-side='below'] {
+  translate: 0 -0.25rem;
+}
+.ui-tip[data-shown] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* A select's list (UiSelect) comes in with a short fade and rise. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-select-content[data-state='open'] {
+    animation: ui-select-in 0.16s var(--dash-ease);
+  }
+}
+@keyframes ui-select-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+/* Cards drawn the framework's way (a white box with a grey outline, now and
+   then a drop shadow) take the app's panel instead, as the course page's
+   panels are: filled in the panel colour, no outline, softly rounded. A box
+   with a fill of its own (a tint, a warning colour) keeps the fill and only
+   loses the outline. Fields, editors, dashed drop zones and pictures keep
+   their outlines; so does a chosen card outlined in a stronger colour. */
+:is(div, section, article, aside, ul, ol, dl, li, a, form, fieldset, details, nav, header, footer)[class*='rounded-'].border:is(.border-outline-gray-1, .border-outline-gray-2, .border-outline-gray-3):not(.border-dashed, :has(.ProseMirror, [contenteditable='true'], > input, > textarea)) {
+  border-color: transparent;
+}
+:is(div, section, article, aside, ul, ol, dl, li, a, form, fieldset, details, nav, header, footer)[class*='rounded-'].border:is(.border-outline-gray-1, .border-outline-gray-2, .border-outline-gray-3):not(.border-dashed, :has(.ProseMirror, [contenteditable='true'], > input, > textarea)):is(:not([class*='bg-']), .bg-surface-base, .bg-surface-white, .bg-surface-modal, .bg-surface-elevation-1, .bg-surface-elevation-2) {
+  background-color: rgb(var(--dash-200));
+}
+:is(div, section, article, aside, ul, ol, dl, li, a, form, fieldset, details, nav, header, footer)[class*='rounded-'].border:is(.border-outline-gray-1, .border-outline-gray-2, .border-outline-gray-3):not(.border-dashed, :has(.ProseMirror, [contenteditable='true'], > input, > textarea)):is(.rounded-6, .rounded-7, .rounded-8, .rounded-lg, .rounded-xl, .rounded-2xl) {
+  border-radius: 1rem;
+}
+/* In light the page is near white, so such a box is a white card edged with
+   a hairline, as the app's framed cards (ui-frame) are; not in the soft
+   finish or tiles (Custom corner). */
+:root:not([data-theme='dark'], [data-finish='soft'], [data-finish='tiles']) :is(div, section, article, aside, ul, ol, dl, li, a, form, fieldset, details, nav, header, footer)[class*='rounded-'].border:is(.border-outline-gray-1, .border-outline-gray-2, .border-outline-gray-3):not(.border-dashed, :has(.ProseMirror, [contenteditable='true'], > input, > textarea)) {
+  border-color: rgb(var(--dash-800) / 0.08);
+}
+:root:not([data-theme='dark'], [data-finish='soft'], [data-finish='tiles']) :is(div, section, article, aside, ul, ol, dl, li, a, form, fieldset, details, nav, header, footer)[class*='rounded-'].border:is(.border-outline-gray-1, .border-outline-gray-2, .border-outline-gray-3):not(.border-dashed, :has(.ProseMirror, [contenteditable='true'], > input, > textarea)):is(:not([class*='bg-']), .bg-surface-base, .bg-surface-white, .bg-surface-modal, .bg-surface-elevation-1, .bg-surface-elevation-2) {
+  background-color: rgb(var(--dash-100));
+}
+/* One that floats (a menu of names, a prompt at the foot of the screen) is
+   lit from above like the app's menus rather than cast with a hard shadow. */
+:is(div, section, article, aside, ul, ol, dl, li, a, form, fieldset, details, nav, header, footer)[class*='rounded-'].border:is(.border-outline-gray-1, .border-outline-gray-2, .border-outline-gray-3):not(.border-dashed, :has(.ProseMirror, [contenteditable='true'], > input, > textarea)):is(.shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) {
+  border-radius: 0.875rem;
+  box-shadow:
+    inset 0 1px 0 var(--dash-rim),
+    0 0.75rem 2rem -0.5rem rgb(0 0 0 / 0.2);
+}
+/* The lines between rows inside such boxes are quieter. */
+:is(.divide-outline-gray-1, .divide-outline-gray-2) > * + * {
+  border-color: rgb(var(--dash-800) / 0.07);
+}
+
+/* The tip in the panel colour (UiHoverTip): for a few lines of detail, such
+   as a badge's, where the dark label would be heavy. */
+.ui-tip.ui-tip-light {
+  max-width: min(20rem, calc(100vw - 1.5rem));
+  border-radius: 0.625rem;
+  background-color: rgb(var(--dash-200));
+  padding: 0.5rem 0.75rem;
+  color: rgb(var(--dash-700));
+  box-shadow:
+    inset 0 1px 0 var(--dash-rim),
+    0 0.5rem 1.5rem -0.375rem rgb(0 0 0 / 0.18);
+}
+.ui-tip.ui-tip-light[data-side='above'] {
+  translate: 0 0.25rem;
+}
+.ui-tip.ui-tip-light[data-side='below']:not([data-shown]) {
+  translate: 0 -0.25rem;
+}
+.ui-tip.ui-tip-light[data-shown] {
+  translate: 0 0;
+}
+
+/* The framework's tooltips (the help beside a setting, and the rest) take the
+   app's tip: the small dark label rising into place, without the arrow. */
+[data-slot='bubble'] {
+  border-radius: 0.5rem !important;
+  background-color: rgb(var(--dash-700)) !important;
+  padding: 0.375rem 0.625rem !important;
+  color: rgb(var(--dash-300)) !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.4;
+  box-shadow: none !important;
+}
+[data-slot='content']:has(> [data-slot='bubble']) > [data-slot='arrow'] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='content']:has(> [data-slot='bubble'])[data-state$='open'] {
+    animation: ui-tip-in 0.2s var(--dash-ease);
+  }
+}
+@keyframes ui-tip-in {
+  from {
+    opacity: 0;
+    translate: 0 0.25rem;
+  }
+}

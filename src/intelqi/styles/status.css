@@ -1,0 +1,100 @@
+/* Badges, alerts and avatars in table rows.
+   Part of the design system (../ui.css), loaded in its place in the order. */
+
+/* Badges, everywhere (the framework's Badge, marked by its base classes): a
+   pill very lightly tinted in its colour, the word in the text colour with a
+   touch of it, and its state as a small coloured dot before it, or its own icon (the tick of
+   Passed, the cross of Not passed) in that colour. The colour comes from the
+   badge's theme. */
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full {
+  --badge-tone: rgb(var(--dash-500));
+  height: 1.5rem !important;
+  gap: 0.375rem !important;
+  padding-inline: 0.5rem 0.625rem !important;
+  border: 0 !important;
+  background-color: color-mix(in srgb, var(--badge-tone) 11%, transparent) !important;
+  color: color-mix(in srgb, var(--badge-tone) 30%, rgb(var(--dash-800))) !important;
+  font-size: 0.75rem !important;
+  font-variation-settings: 'wght' 500;
+  letter-spacing: 0 !important;
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full.h-6 {
+  height: 1.75rem !important;
+  padding-inline: 0.625rem 0.75rem !important;
+  font-size: 0.8125rem !important;
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full:not(:has(> div:first-child))::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background-color: var(--badge-tone);
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full > div:first-child {
+  color: var(--badge-tone);
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full:is(.text-ink-green-7, .bg-surface-green-7) {
+  --badge-tone: hsl(145 63% 38%);
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full:is(.text-ink-red-7, .bg-surface-red-7) {
+  --badge-tone: hsl(4 78% 54%);
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full:is(.text-ink-amber-7, .bg-surface-amber-7) {
+  --badge-tone: hsl(36 92% 48%);
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full:is(.text-ink-blue-7, .bg-surface-blue-7) {
+  --badge-tone: rgb(var(--dash-accent));
+}
+.inline-flex.select-none.items-center.gap-1.overflow-clip.rounded-full:is(.text-ink-violet-7, .bg-surface-violet-7) {
+  --badge-tone: hsl(262 66% 58%);
+}
+
+/* Alerts, everywhere (the framework's Alert, marked by its layout and colour
+   attributes): shaped like the record sections they stand over, tinted in
+   their tone as badges are, the icon in the tone and the words in the text
+   colour with a touch of it. */
+div[data-layout][data-color].rounded-6 {
+  --alert-tone: rgb(var(--dash-500));
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--alert-tone) 9%, rgb(var(--dash-200)));
+}
+div[data-layout='row'][data-color].rounded-6 {
+  height: auto;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
+}
+div[data-layout][data-color].rounded-6 [data-slot='prefix'] > * {
+  color: var(--alert-tone);
+}
+div[data-layout][data-color].rounded-6 [data-slot='title'] {
+  color: color-mix(in srgb, var(--alert-tone) 30%, rgb(var(--dash-800)));
+  font-size: 0.875rem;
+}
+div[data-layout][data-color='red'].rounded-6 {
+  --alert-tone: hsl(4 78% 54%);
+}
+div[data-layout][data-color='green'].rounded-6 {
+  --alert-tone: hsl(145 63% 38%);
+}
+div[data-layout][data-color='yellow'].rounded-6,
+div[data-layout][data-color='amber'].rounded-6,
+div[data-layout][data-color='orange'].rounded-6 {
+  --alert-tone: hsl(36 92% 48%);
+}
+div[data-layout][data-color='blue'].rounded-6 {
+  --alert-tone: rgb(var(--dash-accent));
+}
+
+/* Avatars in a table's rows (the framework's Avatar): large enough to read
+   beside a name, whatever size a screen asked for. A screen that sizes one
+   itself (the careers logos) keeps its own, and one inside a line of text
+   under a title (a course's instructor) stays small, the size of the line. */
+.ui-list [data-slot='list-cell'] .relative.inline-block.shrink-0:not([class*='!size-'], p > *) {
+  width: 2rem;
+  height: 2rem;
+}
+.ui-list [data-slot='list-cell'] p > .relative.inline-block.shrink-0:not([class*='!size-']) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
