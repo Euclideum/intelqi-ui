@@ -18,10 +18,11 @@ const SITE_URL = 'https://ui.intelqi.com'
 // a technical article in its place on the site.
 const ORG = {
   '@type': 'Organization',
-  '@id': 'https://intelqi.com/#organization',
+  '@id': 'https://euclideum.com/#organization',
   name: 'Euclideum Solutions Private Limited',
-  brand: { '@type': 'Brand', name: 'IntelQI' },
-  url: 'https://intelqi.com',
+  brand: { '@type': 'Brand', name: 'IntelQI', url: 'https://intelqi.com' },
+  url: 'https://euclideum.com',
+  sameAs: ['https://euclideum.com', 'https://intelqi.com', 'https://github.com/Euclideum'],
   logo: `${SITE_URL}/logo-light.svg`,
 }
 const WEBSITE = {
@@ -82,7 +83,7 @@ function structuredData({ pageData, title, description, url }: PageSeo): HeadCon
 }
 
 // What llms-full.txt opens with: a quotable definition and where to go next.
-const LLMS_INTRO = `IntelQI UI (npm: intelqi-ui) is the design system of IntelQI, the education ERP made by Euclideum Solutions Private Limited, published as a Vue 3 component library. It gives every IntelQI product one look: core components, IntelQI components (UiSelect, UiMenuPanel, UiAvatar and more), page patterns (UiShell, RecordEditor, RecordListPage, UiAuthLayout), design tokens in light and dark, motion, and data composables (useList, useDoc, useCall). It is proprietary software of Euclideum Solutions Private Limited. Documentation: ${SITE_URL}. Source: https://github.com/Euclideum/intelqi-ui.`
+const LLMS_INTRO = `IntelQI UI (npm: intelqi-ui) is the design system of IntelQI, the education ERP made by Euclideum Solutions Private Limited, published as a Vue 3 component library. It gives every IntelQI product one look: core components, IntelQI components (UiSelect, UiMenuPanel, UiAvatar and more), page patterns (UiShell, RecordEditor, RecordListPage, UiAuthLayout), design tokens in light and dark, motion, and data composables (useList, useDoc, useCall). It is proprietary software of Euclideum Solutions Private Limited. Documentation: ${SITE_URL}. Source: https://github.com/Euclideum/intelqi-ui. IntelQI: https://intelqi.com. Euclideum: https://euclideum.com.`
 
 const configDir = path.dirname(fileURLToPath(import.meta.url))
 // rootDir is the docs dir (defineDocsConfig sets srcDir: 'content' under it).

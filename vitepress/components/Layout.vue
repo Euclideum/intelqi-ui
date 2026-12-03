@@ -19,6 +19,8 @@ const { frontmatter } = useData()
 defineSlots<{
   /** Extra controls placed before the site actions in the header. */
   actions?: () => any
+  /** A footer under every page (the site's own strip). */
+  footer?: () => any
 }>()
 
 // Per page: `outline: false` in frontmatter drops the "On this page" column.
@@ -72,6 +74,7 @@ const contentStyle = computed(() =>
 
           <OnThisPage v-if="hasOutline" class="hidden lg:flex" />
         </div>
+        <slot name="footer" />
       </div>
     </div>
   </FrappeUIProvider>

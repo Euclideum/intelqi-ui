@@ -4,6 +4,7 @@ import { useData } from 'vitepress'
 import { FrappeUIProvider, Badge } from 'intelqi-ui'
 import { theme as DocsTheme, Navbar } from 'intelqi-ui/vitepress'
 import { getRecipe } from '@/components/recipes'
+import SiteFooter from '@/components/SiteFooter.vue'
 
 const { frontmatter, params } = useData()
 // Reuse the shared prose layout; its header and sidebar come from the theme.
@@ -108,6 +109,7 @@ onBeforeUnmount(() => {
           />
         </main>
       </div>
+      <SiteFooter />
     </div>
   </FrappeUIProvider>
 
@@ -126,5 +128,6 @@ onBeforeUnmount(() => {
         {{ devBranch }}
       </Badge>
     </template>
+    <template #footer><SiteFooter /></template>
   </component>
 </template>
