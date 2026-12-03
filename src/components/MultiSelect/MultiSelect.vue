@@ -538,6 +538,7 @@ defineSlots<MultiSelectSlots>()
 
       <ComboboxPortal :to="portalTarget">
         <ComboboxContent
+          :dir="props.dir"
           v-bind="listAttrs"
           data-slot="content"
           data-selection
